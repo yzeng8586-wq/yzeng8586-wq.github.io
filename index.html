@@ -448,13 +448,26 @@ border:1px solid var(--line); border-radius:16px; padding:16px;
 .btn-line{background:transparent; border-color:var(--line); color:var(--ink)}
 .copied{color:var(--gold-deep); font-weight:900; text-align:center; margin-top:14px; min-height:1.5em; font-size:16px}
 </style>
-<script src="assets/imgs-0.js"></script>
-<script src="assets/imgs-1.js"></script>
-<script src="assets/imgs-2.js"></script>
-<script src="assets/imgs-3.js"></script>
-<script src="assets/imgs-4.js"></script>
-<script src="assets/imgs-5.js"></script>
-<script src="assets/imgs-6.js"></script></head>
+<script>
+window.__IMGS=window.__IMGS||new Array(277);
+window.__shardState={};
+window.__ensureShard=function(k,cb){
+  var st=window.__shardState[k];
+  if(st==='done'){cb&&cb();return;}
+  if(st){st.push(cb);return;}
+  window.__shardState[k]=[cb];
+  var s=document.createElement('script');
+  s.src='assets/imgs-'+k+'.js';
+  s.onload=function(){var q=window.__shardState[k];window.__shardState[k]='done';q.forEach(function(f){f&&f();});};
+  s.onerror=function(){window.__shardState[k]=null;};
+  document.head.appendChild(s);
+};
+window.__ensureImg=function(n,cb){
+  if(window.__IMGS[n]){cb(window.__IMGS[n]);return;}
+  window.__ensureShard(Math.min(6,Math.floor(n/40)),function(){cb(window.__IMGS[n]);});
+};
+</script>
+</head>
 <body>
 
 <header class="hero">
@@ -3103,8 +3116,6 @@ var timer = null;
 if (!main || !thumbs.length) return;
 for (var t = 0; t < thumbs.length; t++){
 (function(btn){
-var preload = new Image();
-preload.src = btn.getAttribute('data-src');
 btn.addEventListener('click', function(){
 if (btn.classList.contains('active')) return;
 for (var k = 0; k < thumbs.length; k++){
@@ -3115,11 +3126,15 @@ btn.classList.add('active');
 btn.setAttribute('aria-pressed', 'true');
 main.classList.add('fading');
 clearTimeout(timer);
+window.__ensureImg(+btn.getAttribute('data-img-src'), function(src){
+if (!btn.classList.contains('active')) return;
 timer = setTimeout(function(){
-main.src = btn.getAttribute('data-src');
+if (!btn.classList.contains('active')) return;
+main.src = src;
 main.alt = btn.getAttribute('data-alt');
 main.classList.remove('fading');
 }, 180);
+});
 });
 })(thumbs[t]);
 }
@@ -3142,66 +3157,66 @@ document.execCommand('copy'); done();
 
 /* ---------- 購物袋 ---------- */
 var PRODUCTS = {
-A01:{name:'錘紋寬版開口手鐲', price:1980, img:__IMGS[0], sub:'18K金色光澤／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-A02:{name:'蛇骨鏈多層手鐲', price:1980, img:__IMGS[5], sub:'18K金色光澤／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-A03:{name:'星月鋯石細手鐲', price:1980, img:__IMGS[10], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A04:{name:'簡約鑲鑽素圈手鐲', price:1980, img:__IMGS[15], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A05:{name:'花朵鋯石開口手鐲', price:1980, img:__IMGS[21], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A06:{name:'疊戴鑲鑽寬手鐲', price:1980, img:__IMGS[26], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式與搭配請幫我確認）'},
-A07:{name:'愛心鋯石細手鐲', price:1980, img:__IMGS[32], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A08:{name:'竹節圓珠開口手鐲', price:1980, img:__IMGS[37], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A09:{name:'橢圓鋯石素面手鐲', price:1980, img:__IMGS[42], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A10:{name:'圓珠琺瑯細手鐲', price:1980, img:__IMGS[47], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-A11:{name:'排鑽線條細手鐲', price:1980, img:__IMGS[52], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A12:{name:'編織紋理手鐲', price:1980, img:__IMGS[57], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A13:{name:'簡約素圈細手鐲', price:1980, img:__IMGS[62], sub:'金色／玫瑰金色／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-A14:{name:'星月愛心開口手鐲', price:1980, img:__IMGS[67], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A15:{name:'多圈疊戴素圈手鐲', price:1980, img:__IMGS[72], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A16:{name:'簡約光面素圈手鐲', price:1980, img:__IMGS[77], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A17:{name:'羅馬數字寬版手鐲', price:1980, img:__IMGS[82], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A18:{name:'交叉鑲鑽手鐲', price:1980, img:__IMGS[87], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A19:{name:'四葉草多款手鐲', price:1980, img:__IMGS[92], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A20:{name:'四葉草貝母手鐲', price:1980, img:__IMGS[97], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A21:{name:'簡約字母扣手鐲', price:1980, img:__IMGS[101], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A22:{name:'回紋鑲鑽寬手鐲', price:1980, img:__IMGS[105], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A23:{name:'三鑽光面手鐲', price:1980, img:__IMGS[109], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A24:{name:'疊戴鑲鑽寬手鐲', price:1980, img:__IMGS[112], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A25:{name:'鏈條雙圈手鐲', price:1980, img:__IMGS[117], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A26:{name:'愛心鑲鑽細手鐲', price:1980, img:__IMGS[121], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A27:{name:'簡約鏈節手鐲', price:1980, img:__IMGS[125], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A28:{name:'扭紋鑲鑽手鐲', price:1980, img:__IMGS[129], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-A29:{name:'彩色琺瑯素圈手鐲', price:1980, img:__IMGS[131], sub:'18K金色光澤・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-A30:{name:'回紋鑲鑽手鐲', price:1980, img:__IMGS[136], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B01:{name:'珍珠熔岩吊墜項鏈', price:1980, img:__IMGS[140], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B02:{name:'雙環扣吊墜項鏈', price:1980, img:__IMGS[145], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B03:{name:'橢圓寶石吊墜項鏈', price:1980, img:__IMGS[150], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-B04:{name:'貓眼石吊墜項鏈', price:1980, img:__IMGS[155], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-B05:{name:'彩珠多層項鏈', price:1980, img:__IMGS[160], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-B06:{name:'單鑽吊墜項鏈', price:1980, img:__IMGS[165], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B07:{name:'方牌貝母項鏈', price:1980, img:__IMGS[169], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B08:{name:'雙層愛心項鏈', price:1980, img:__IMGS[174], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B09:{name:'方塊鋯石項鏈', price:1980, img:__IMGS[178], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B10:{name:'蜜蜂吊墜項鏈', price:1980, img:__IMGS[183], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B11:{name:'四葉草珍珠項鏈', price:1980, img:__IMGS[188], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B12:{name:'彩色花朵項鏈', price:1980, img:__IMGS[193], sub:'18K金色光澤／多色・保色持久，款式與顏色私訊確認', msgNote:'（款式與顏色請幫我確認）'},
-B13:{name:'彩色花朵手鐲項鏈組', price:1980, img:__IMGS[198], sub:'18K金色光澤／多色・保色持久，款式與顏色私訊確認', msgNote:'（款式與顏色請幫我確認）'},
-B14:{name:'方形寶石吊墜項鏈', price:1980, img:__IMGS[203], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-B15:{name:'愛心貝母項鏈', price:1980, img:__IMGS[208], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B16:{name:'無限符號鑲鑽項鏈', price:1980, img:__IMGS[213], sub:'18K金色光澤／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-B17:{name:'星星多層項鏈', price:1980, img:__IMGS[217], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B18:{name:'方鑽細鏈項鏈', price:1980, img:__IMGS[222], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B19:{name:'水滴貓眼石項鏈', price:1980, img:__IMGS[225], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B20:{name:'豆豆吊墜項鏈', price:1980, img:__IMGS[230], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B21:{name:'愛心珍珠項鏈', price:1980, img:__IMGS[234], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B22:{name:'蝴蝶吊墜項鏈', price:1980, img:__IMGS[238], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B23:{name:'鑲鑽微笑項鏈', price:1980, img:__IMGS[243], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B24:{name:'珍珠吊墜項鏈', price:1980, img:__IMGS[246], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B25:{name:'四葉草鏤空項鏈', price:1980, img:__IMGS[251], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B26:{name:'彩珠細鏈項鏈', price:1980, img:__IMGS[256], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
-B27:{name:'愛心多層項鏈', price:1980, img:__IMGS[260], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B28:{name:'雙層鎖骨項鏈', price:1980, img:__IMGS[264], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B29:{name:'花朵鋯石項鏈', price:1980, img:__IMGS[267], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
-B30:{name:'花朵流蘇項鏈', price:1980, img:__IMGS[272], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'}
+A01:{name:'錘紋寬版開口手鐲', price:1980, imgIdx:0, sub:'18K金色光澤／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+A02:{name:'蛇骨鏈多層手鐲', price:1980, imgIdx:5, sub:'18K金色光澤／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+A03:{name:'星月鋯石細手鐲', price:1980, imgIdx:10, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A04:{name:'簡約鑲鑽素圈手鐲', price:1980, imgIdx:15, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A05:{name:'花朵鋯石開口手鐲', price:1980, imgIdx:21, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A06:{name:'疊戴鑲鑽寬手鐲', price:1980, imgIdx:26, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式與搭配請幫我確認）'},
+A07:{name:'愛心鋯石細手鐲', price:1980, imgIdx:32, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A08:{name:'竹節圓珠開口手鐲', price:1980, imgIdx:37, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A09:{name:'橢圓鋯石素面手鐲', price:1980, imgIdx:42, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A10:{name:'圓珠琺瑯細手鐲', price:1980, imgIdx:47, sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+A11:{name:'排鑽線條細手鐲', price:1980, imgIdx:52, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A12:{name:'編織紋理手鐲', price:1980, imgIdx:57, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A13:{name:'簡約素圈細手鐲', price:1980, imgIdx:62, sub:'金色／玫瑰金色／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+A14:{name:'星月愛心開口手鐲', price:1980, imgIdx:67, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A15:{name:'多圈疊戴素圈手鐲', price:1980, imgIdx:72, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A16:{name:'簡約光面素圈手鐲', price:1980, imgIdx:77, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A17:{name:'羅馬數字寬版手鐲', price:1980, imgIdx:82, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A18:{name:'交叉鑲鑽手鐲', price:1980, imgIdx:87, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A19:{name:'四葉草多款手鐲', price:1980, imgIdx:92, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A20:{name:'四葉草貝母手鐲', price:1980, imgIdx:97, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A21:{name:'簡約字母扣手鐲', price:1980, imgIdx:101, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A22:{name:'回紋鑲鑽寬手鐲', price:1980, imgIdx:105, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A23:{name:'三鑽光面手鐲', price:1980, imgIdx:109, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A24:{name:'疊戴鑲鑽寬手鐲', price:1980, imgIdx:112, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A25:{name:'鏈條雙圈手鐲', price:1980, imgIdx:117, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A26:{name:'愛心鑲鑽細手鐲', price:1980, imgIdx:121, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A27:{name:'簡約鏈節手鐲', price:1980, imgIdx:125, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A28:{name:'扭紋鑲鑽手鐲', price:1980, imgIdx:129, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A29:{name:'彩色琺瑯素圈手鐲', price:1980, imgIdx:131, sub:'18K金色光澤・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+A30:{name:'回紋鑲鑽手鐲', price:1980, imgIdx:136, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B01:{name:'珍珠熔岩吊墜項鏈', price:1980, imgIdx:140, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B02:{name:'雙環扣吊墜項鏈', price:1980, imgIdx:145, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B03:{name:'橢圓寶石吊墜項鏈', price:1980, imgIdx:150, sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B04:{name:'貓眼石吊墜項鏈', price:1980, imgIdx:155, sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B05:{name:'彩珠多層項鏈', price:1980, imgIdx:160, sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B06:{name:'單鑽吊墜項鏈', price:1980, imgIdx:165, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B07:{name:'方牌貝母項鏈', price:1980, imgIdx:169, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B08:{name:'雙層愛心項鏈', price:1980, imgIdx:174, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B09:{name:'方塊鋯石項鏈', price:1980, imgIdx:178, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B10:{name:'蜜蜂吊墜項鏈', price:1980, imgIdx:183, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B11:{name:'四葉草珍珠項鏈', price:1980, imgIdx:188, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B12:{name:'彩色花朵項鏈', price:1980, imgIdx:193, sub:'18K金色光澤／多色・保色持久，款式與顏色私訊確認', msgNote:'（款式與顏色請幫我確認）'},
+B13:{name:'彩色花朵手鐲項鏈組', price:1980, imgIdx:198, sub:'18K金色光澤／多色・保色持久，款式與顏色私訊確認', msgNote:'（款式與顏色請幫我確認）'},
+B14:{name:'方形寶石吊墜項鏈', price:1980, imgIdx:203, sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B15:{name:'愛心貝母項鏈', price:1980, imgIdx:208, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B16:{name:'無限符號鑲鑽項鏈', price:1980, imgIdx:213, sub:'18K金色光澤／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B17:{name:'星星多層項鏈', price:1980, imgIdx:217, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B18:{name:'方鑽細鏈項鏈', price:1980, imgIdx:222, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B19:{name:'水滴貓眼石項鏈', price:1980, imgIdx:225, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B20:{name:'豆豆吊墜項鏈', price:1980, imgIdx:230, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B21:{name:'愛心珍珠項鏈', price:1980, imgIdx:234, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B22:{name:'蝴蝶吊墜項鏈', price:1980, imgIdx:238, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B23:{name:'鑲鑽微笑項鏈', price:1980, imgIdx:243, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B24:{name:'珍珠吊墜項鏈', price:1980, imgIdx:246, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B25:{name:'四葉草鏤空項鏈', price:1980, imgIdx:251, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B26:{name:'彩珠細鏈項鏈', price:1980, imgIdx:256, sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B27:{name:'愛心多層項鏈', price:1980, imgIdx:260, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B28:{name:'雙層鎖骨項鏈', price:1980, imgIdx:264, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B29:{name:'花朵鋯石項鏈', price:1980, imgIdx:267, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B30:{name:'花朵流蘇項鏈', price:1980, imgIdx:272, sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'}
 };
 var bag = {};       /* code -> 數量 */
 var bagOrder = [];  /* 加入順序 */
@@ -3282,7 +3297,7 @@ for (var i = 0; i < bagOrder.length; i++){
 var code = bagOrder[i], p = PRODUCTS[code], q = bag[code];
 html +=
 '<div class="bag-item">' +
-'<img src="' + p.img + '" alt="款號 ' + code + ' ' + p.name + '" />' +
+'<img data-bag-img="' + p.imgIdx + '" alt="款號 ' + code + ' ' + p.name + '" />' +
 '<div>' +
 '<div class="name">款號 ' + code + ' ' + p.name + '</div>' +
 '<div class="sub">' + p.sub + '・' + money(p.price) + '／件</div>' +
@@ -3299,6 +3314,9 @@ html +=
 '</div>';
 }
 bagItems.innerHTML = html;
+bagItems.querySelectorAll('[data-bag-img]').forEach(function(im){
+window.__ensureImg(+im.getAttribute('data-bag-img'), function(src){ im.src = src; });
+});
 var n = bagCount(), original = bagSum(), finalAmt = bagFinal(), discountAmt = original - finalAmt;
 var rows = '<div class="row-b"><span>原價（共 ' + n + ' 件）</span><span>' + money(original) + '</span></div>';
 if (discountAmt > 0){
@@ -3428,8 +3446,14 @@ syncUI(false);
 })();
 </script>
 <script>
-var __io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.src=__IMGS[+e.target.getAttribute('data-img')];__io.unobserve(e.target);}});},{rootMargin:'800px'}):null;
-document.querySelectorAll('[data-img]').forEach(function(el){if(__io&&el.loading==='lazy'){__io.observe(el);}else{el.src=__IMGS[+el.getAttribute('data-img')];}});
-document.querySelectorAll('[data-img-src]').forEach(function(el){el.setAttribute('data-src',__IMGS[+el.getAttribute('data-img-src')]);});
+(function(){
+function fill(el){window.__ensureImg(+el.getAttribute('data-img'),function(src){if(src)el.src=src;});}
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fill(e.target);io.unobserve(e.target);}});},{rootMargin:'800px'});
+document.querySelectorAll('[data-img]').forEach(function(el){io.observe(el);});
+}else{
+document.querySelectorAll('[data-img]').forEach(fill);
+}
+})();
 </script></body>
 </html>
