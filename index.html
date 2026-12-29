@@ -1,0 +1,3435 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Redbuy18K飾品商城</title>
+<meta property="og:title" content="Redbuy18K飾品商城" />
+<meta name="twitter:title" content="Redbuy18K飾品商城" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#faf8f5; --card:#ffffff; --ink:#211a12; --muted:#6f6355;
+--gold:#b8862b; --gold-deep:#8a5f14; --gold-soft:#f3e7cf;
+--dark:#171310; --dark-ink:#f5ecdc; --line:#e7ddcd;
+--btn:#211a12; --btn-ink:#f7ecd4;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#14110d; --card:#1f1a14; --ink:#f2e9d8; --muted:#b8a98f;
+--gold:#d9a84e; --gold-deep:#e8c078; --gold-soft:#2c2317;
+--dark:#0d0b09; --line:#372d20; --btn:#d9a84e; --btn-ink:#211a12;
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0; background:var(--bg); color:var(--ink);
+font-family:"Noto Sans TC",system-ui,sans-serif;
+font-size:18px; line-height:1.65;
+padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+}
+img{display:block; max-width:100%}
+h1,h2,h3{font-family:"Noto Serif TC",serif; line-height:1.3; margin:0}
+.wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--dark); color:var(--dark-ink)}
+.hero-inner{
+max-width:1120px; margin:0 auto; padding:44px 20px 0;
+display:grid; grid-template-columns:1fr; gap:28px;
+}
+.hero .kicker{color:var(--gold); font-weight:700; letter-spacing:.35em; font-size:15px}
+.hero h1{font-size:clamp(42px,7.5vw,64px); font-weight:900; margin:14px 0 12px; letter-spacing:.04em}
+.hero h1 .g{color:var(--gold)}
+.hero .subtitle{font-family:"Noto Serif TC",serif; font-size:clamp(20px,3.4vw,29px); font-weight:700; color:#fff; margin:0 0 16px; letter-spacing:.04em; line-height:1.45}
+.hero .subtitle .g{color:var(--gold)}
+.hero p.lead{font-size:clamp(18px,2.6vw,22px); color:#d8cbb2; margin:0 0 26px; max-width:30em}
+.price-line{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:26px}
+.price-line .amt{font-family:"Noto Serif TC",serif; font-size:clamp(34px,5.5vw,46px); font-weight:900; color:#fff}
+.price-line .note{font-size:17px; color:#d8cbb2}
+.price-line .note b{color:var(--gold)}
+.promo{
+display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px;
+background:linear-gradient(120deg,#e3b959,var(--gold)); color:#211a12;
+border-radius:18px; padding:16px 20px; margin:-6px 0 26px;
+box-shadow:0 10px 28px rgba(184,134,43,.28);
+}
+.promo .tiers{font-size:clamp(20px,3.4vw,26px); font-weight:900; line-height:1.4; letter-spacing:.01em}
+.promo .tiers .off{white-space:nowrap}
+.assurance{
+display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px;
+margin:-10px 0 20px; padding:0 4px;
+color:#fff; font-size:clamp(19px,3.2vw,23px); font-weight:900;
+letter-spacing:.06em; line-height:1.4;
+}
+.assurance span{display:inline-flex; align-items:center; gap:8px; white-space:nowrap}
+.assurance span::before{
+content:"✓"; flex:none; width:26px; height:26px; border-radius:999px;
+display:inline-flex; align-items:center; justify-content:center;
+background:var(--gold); color:#211a12; font-size:16px; font-weight:900; letter-spacing:0;
+}
+.hero .ship-note{font-size:17px; color:#d8cbb2; margin:0; line-height:1.65}
+.hero .ship-note b{color:var(--gold)}
+.btn{
+display:inline-flex; align-items:center; justify-content:center; gap:10px;
+min-height:58px; padding:14px 30px; border-radius:999px;
+font-size:19px; font-weight:900; text-decoration:none; cursor:pointer;
+border:2px solid transparent; font-family:inherit;
+}
+.btn-gold{background:var(--gold); color:#211a12}
+.btn-gold:active{background:var(--gold-deep); color:#fff}
+.btn-ghost{background:transparent; color:var(--dark-ink); border-color:#57493a}
+.hero-inner{padding-bottom:40px}
+.hero-copy{max-width:760px}
+
+/* ---------- 每款小圖預覽 ---------- */
+.card .ph img{transition:opacity .18s ease}
+.card .ph img.fading{opacity:0}
+.thumbs{
+display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+padding:14px 16px 2px;
+}
+.thumbs button{
+padding:0; border:3px solid transparent; border-radius:14px; overflow:hidden;
+background:none; cursor:pointer; opacity:.55; line-height:0;
+transition:opacity .15s ease, border-color .15s ease;
+-webkit-tap-highlight-color:transparent;
+}
+.thumbs button img{width:100%; aspect-ratio:1/1; object-fit:cover}
+.thumbs button:hover{opacity:.85}
+.thumbs button.active{opacity:1; border-color:var(--gold)}
+.thumbs button:focus-visible{outline:3px solid var(--gold); outline-offset:2px; opacity:1}
+@media (prefers-reduced-motion: reduce){
+.card .ph img,.thumbs button{transition:none}
+}
+@media (min-width:860px){
+.hero-inner{padding-top:64px; padding-bottom:56px}
+}
+
+/* ---------- trust row ---------- */
+.trust{background:var(--card); border-bottom:1px solid var(--line)}
+.trust .wrap{
+display:grid; grid-template-columns:repeat(2,1fr); gap:4px 8px;
+padding-top:12px; padding-bottom:12px; text-align:center;
+}
+.trust .item{padding:2px}
+.trust svg{width:24px; height:24px; stroke:var(--gold); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.trust .t{font-weight:900; font-size:15px; margin-top:3px; line-height:1.35}
+.trust .s{font-size:13px; color:var(--muted); line-height:1.4}
+@media (min-width:760px){.trust .wrap{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.trust .s{display:none}.trust .t{font-size:14px}}
+
+/* ---------- 分類導覽 ---------- */
+.catnav{
+position:sticky; top:0; z-index:30;
+background:var(--bg); border-bottom:1px solid var(--line);
+}
+.catnav .wrap{
+display:grid; grid-template-columns:repeat(2,1fr); gap:14px;
+padding-top:10px; padding-bottom:10px;
+}
+.catnav a{
+display:flex; align-items:center; justify-content:center; gap:5px; flex-wrap:nowrap;
+height:58px; min-height:58px; padding:0 6px; border-radius:999px;
+background:linear-gradient(120deg,#eec56e,#d9a84e 55%,#b8862b);
+border:2px solid #7a520d;
+outline:2px solid #d9a84e; outline-offset:3px;
+box-shadow:inset 0 0 0 2px #f9e8bd, inset 0 0 0 4px rgba(122,82,13,.65), 0 4px 14px rgba(184,134,43,.30);
+color:#211a12; text-decoration:none;
+font-size:23px; font-weight:900; letter-spacing:.08em; line-height:1;
+white-space:nowrap; overflow:hidden;
+}
+.catnav a:active{opacity:.88}
+.catnav a .n{font-size:17px; font-weight:900; color:#5c3d0a; letter-spacing:0; white-space:nowrap}
+@media (max-width:420px){.catnav .wrap{padding-left:14px; padding-right:14px; gap:12px}.catnav a{font-size:21px; height:56px; min-height:56px; gap:4px}.catnav a .n{font-size:16px}}
+@media (max-width:340px){.catnav a{font-size:19px}.catnav a .n{font-size:14px}}
+
+/* ---------- 準備中版位 ---------- */
+.card .ph.soon{
+aspect-ratio:4/3.6; background:var(--gold-soft);
+display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+color:var(--gold-deep); text-align:center; padding:24px;
+}
+.card .ph.soon svg{width:84px; height:84px; stroke:var(--gold); fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
+.card .ph.soon .soon-t{font-family:"Noto Serif TC",serif; font-size:24px; font-weight:900}
+.card .ph.soon .soon-s{font-size:15px; color:var(--muted)}
+
+/* ---------- catalog ---------- */
+section{padding:56px 0 8px; scroll-margin-top:86px}
+.sec-head{text-align:center; margin-bottom:36px}
+.sec-head .kicker{color:var(--gold); font-weight:700; letter-spacing:.35em; font-size:14px}
+.sec-head h2{font-size:clamp(30px,5vw,42px); font-weight:900; margin:10px 0 8px}
+.sec-head p{color:var(--muted); margin:0; font-size:17px}
+
+.grid{display:grid; grid-template-columns:1fr; gap:28px}
+@media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{
+background:var(--card); border:1px solid var(--line); border-radius:22px;
+overflow:hidden; display:flex; flex-direction:column;
+}
+.card .ph{position:relative}
+.card .ph img{width:100%; aspect-ratio:4/3.6; object-fit:cover}
+.card .code{
+position:absolute; top:16px; left:16px;
+background:rgba(23,19,16,.82); color:#f7ecd4;
+font-weight:900; font-size:16px; letter-spacing:.12em;
+padding:6px 14px; border-radius:999px;
+}
+.card .body{padding:24px 24px 26px; display:flex; flex-direction:column; flex:1}
+.card .thumbs + .body{padding-top:14px}
+.card h3{font-size:26px; font-weight:900}
+.card .desc{color:var(--muted); margin:8px 0 16px; font-size:17px}
+.specs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px}
+.specs span{
+background:var(--gold-soft); color:var(--gold-deep);
+font-size:14px; font-weight:700; padding:5px 12px; border-radius:999px;
+}
+.card .foot{margin-top:auto}
+.card .price{display:flex; align-items:baseline; gap:10px; margin-bottom:14px}
+.card .price .amt{font-family:"Noto Serif TC",serif; font-size:32px; font-weight:900}
+.card .price .note{color:var(--muted); font-size:15px}
+.btn-order{width:100%; background:var(--btn); color:var(--btn-ink)}
+.btn-order:active{opacity:.85}
+
+/* ---------- 工藝與保色（打消疑慮） ---------- */
+.craft{background:var(--dark); color:var(--dark-ink); border-radius:26px; padding:40px 28px 34px; margin-bottom:8px}
+.craft .sec-head{margin-bottom:28px}
+.craft .sec-head p{color:#d8cbb2}
+.craft .sec-head p b{color:var(--gold)}
+.craft-grid{display:grid; grid-template-columns:1fr; gap:16px}
+@media (min-width:860px){.craft-grid{grid-template-columns:repeat(3,1fr)}}
+.craft-card{background:rgba(245,236,220,.06); border:1px solid #57493a; border-radius:20px; padding:26px 24px}
+.craft-card svg{width:38px; height:38px; stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; margin-bottom:14px}
+.craft-card h3{font-size:22px; font-weight:900; color:#fff; margin-bottom:8px}
+.craft-card h3 .en{color:var(--gold); font-family:"Noto Sans TC",sans-serif; font-size:16px; font-weight:700; letter-spacing:.08em}
+.craft-card p{margin:0; color:#d8cbb2; font-size:16.5px}
+.craft-card p b{color:var(--gold)}
+.thickness{margin-top:26px; background:linear-gradient(160deg,rgba(217,168,78,.22),rgba(217,168,78,.07)); border:2px solid var(--gold); border-radius:20px; padding:30px 26px; display:grid; grid-template-columns:1fr; gap:18px; align-items:center}
+@media (min-width:760px){.thickness{grid-template-columns:auto 1fr; gap:34px; padding:36px 38px}}
+.thickness-num{font-family:"Noto Serif TC",serif; font-size:clamp(56px,11vw,88px); letter-spacing:.06em; font-weight:900; line-height:1; color:var(--gold); text-align:center; white-space:nowrap}
+.thickness-num span{font-size:.38em; margin-left:4px}
+.thickness .who{font-size:15px; font-weight:900; letter-spacing:.18em; color:var(--gold); margin-bottom:6px}
+.thickness h3{font-size:clamp(24px,4vw,30px); font-weight:900; color:#fff; line-height:1.4; margin-bottom:10px}
+.thickness p{margin:0; color:#f0e4cb; font-size:17px}
+.thickness p b{color:#fff}
+.thickness ul{list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:1fr; gap:0}
+@media (min-width:760px){.thickness ul{grid-template-columns:1fr 1fr; column-gap:28px}}
+.thickness li{display:flex; gap:12px; align-items:flex-start; padding:9px 0; font-size:16.5px; line-height:1.55; color:#f0e4cb; border-top:1px solid rgba(245,236,220,.16)}
+.thickness li .mark{flex:none; width:26px; height:26px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; font-weight:900; margin-top:1px; background:var(--gold); color:#211a12}
+.thickness li b{color:#fff}
+.faq{margin-top:22px; background:var(--card); color:var(--ink); border-radius:20px; padding:8px 26px}
+.faq .faq-t{font-family:"Noto Serif TC",serif; font-size:22px; font-weight:900; padding:20px 0 4px}
+.faq .qa{padding:18px 0}
+.faq .qa + .qa{border-top:1px solid var(--line)}
+.faq .q{display:flex; gap:12px; align-items:flex-start; font-weight:900; font-size:19px; line-height:1.45}
+.faq .q .badge{flex:none; width:32px; height:32px; border-radius:999px; background:var(--gold); color:#211a12; display:inline-flex; align-items:center; justify-content:center; font-family:"Noto Serif TC",serif; font-size:17px; margin-top:1px}
+.faq .a{margin:8px 0 0 44px; color:var(--muted); font-size:17px}
+.faq .a b{color:var(--ink)}
+@media (max-width:560px){.craft{padding:32px 18px 24px}.faq{padding:4px 18px}.faq .a{margin-left:0}}
+
+/* ---------- steps ---------- */
+.steps{display:grid; grid-template-columns:1fr; gap:18px; padding-bottom:8px}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px 24px}
+.step .num{
+font-family:"Noto Serif TC",serif; font-size:40px; font-weight:900; color:var(--gold);
+line-height:1; margin-bottom:12px;
+}
+.step h3{font-size:21px; font-weight:900; margin-bottom:6px}
+.step p{margin:0; color:var(--muted); font-size:16px}
+
+/* ---------- info ---------- */
+.info{background:var(--card); border:1px solid var(--line); border-radius:22px; overflow:hidden; margin-bottom:56px}
+.info .row{display:grid; grid-template-columns:1fr; gap:4px; padding:24px 26px}
+.info .row + .row{border-top:1px solid var(--line)}
+@media (min-width:760px){.info .row{grid-template-columns:220px 1fr; gap:24px}}
+.info h3{font-size:20px; font-weight:900; color:var(--gold-deep)}
+.info p{margin:0; font-size:17px}
+.info p + p{margin-top:6px}
+
+footer{
+background:var(--dark); color:#cbbd9f; text-align:center;
+padding:36px 20px 44px; font-size:15px;
+}
+footer.big{font-family:"Noto Serif TC",serif; color:var(--dark-ink); font-size:22px; font-weight:900; margin-bottom:8px}
+
+/* ---------- sticky bottom bar ---------- */
+.sticky{
+position:fixed; left:0; right:0; bottom:0; z-index:40;
+background:var(--dark); color:var(--dark-ink);
+padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+display:flex; align-items:center; gap:14px;
+box-shadow:0 -6px 24px rgba(0,0,0,.25);
+}
+.sticky .p{line-height:1.25}
+.sticky .p .amt{font-family:"Noto Serif TC",serif; font-size:24px; font-weight:900; color:#fff}
+.sticky .p .note{font-size:13px; color:#cbbd9f}
+.sticky .btn{flex:1; min-height:56px; font-size:19px}
+@media (min-width:860px){
+.sticky{display:none}
+body{padding-bottom:0}
+}
+
+/* ---------- 購物袋 ---------- */
+.btn-add{width:100%; background:var(--btn); color:var(--btn-ink); padding:14px 16px; white-space:nowrap}
+.btn-add svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none}
+.btn-add.in-bag{background:var(--gold-soft); color:var(--gold-deep); border-color:var(--gold)}
+.btn-direct{
+width:100%; min-height:50px; margin-top:10px; padding:10px 20px;
+background:transparent; border:2px solid var(--line); color:var(--muted);
+font-size:16px;
+}
+.btn-direct:active{border-color:var(--gold); color:var(--gold-deep)}
+
+.sticky .p{min-width:0; flex:none}
+.sticky .p .amt{white-space:nowrap}
+.sticky .p .note{white-space:nowrap}
+.sticky .btn{white-space:nowrap; padding:14px 14px; gap:8px; min-width:0}
+.sticky .btn svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none}
+.sticky .btn .count{
+background:#211a12; color:#f7ecd4; border-radius:999px;
+min-width:28px; height:28px; padding:0 8px;
+display:inline-flex; align-items:center; justify-content:center;
+font-size:16px; font-weight:900;
+}
+.sticky .btn .count[hidden]{display:none}
+
+.bag-fab{
+display:none; position:fixed; right:24px; z-index:40;
+bottom:calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+align-items:center; gap:10px; min-height:60px; padding:14px 26px;
+border-radius:999px; border:none; cursor:pointer;
+background:var(--dark); color:var(--dark-ink);
+font-family:inherit; font-size:19px; font-weight:900;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.bag-fab svg{width:24px; height:24px; stroke:var(--gold); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.bag-fab .count{
+background:var(--gold); color:#211a12; border-radius:999px;
+min-width:30px; height:30px; padding:0 9px;
+display:inline-flex; align-items:center; justify-content:center; font-size:17px;
+}
+.bag-fab .count[hidden]{display:none}
+@media (min-width:860px){.bag-fab{display:inline-flex}}
+@keyframes bagBump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.count.bump{animation:bagBump .35s ease}
+@media (prefers-reduced-motion: reduce){.count.bump{animation:none}}
+
+.toast{
+position:fixed; left:16px; right:16px; z-index:50;
+bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+background:var(--dark); color:var(--dark-ink);
+border-radius:18px; padding:14px 18px;
+display:none; align-items:center; gap:14px;
+box-shadow:0 12px 32px rgba(0,0,0,.35);
+}
+@keyframes toastIn{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
+.toast.show{display:flex; animation:toastIn .2s ease}
+.toast .msg{flex:1; font-size:17px; font-weight:700; line-height:1.45}
+.toast button{
+flex:none; min-height:48px; padding:10px 20px; border-radius:999px;
+border:none; background:var(--gold); color:#211a12;
+font-family:inherit; font-size:17px; font-weight:900; cursor:pointer;
+}
+@media (min-width:860px){
+.toast{left:auto; right:24px; width:420px; bottom:calc(100px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+}
+@media (prefers-reduced-motion: reduce){.toast.show{animation:none}}
+
+.sheet.bag-sheet{max-height:92vh; max-height:92dvh; overflow-y:auto}
+.sheet.order-sheet{max-height:92vh; max-height:92dvh; overflow-y:auto}
+.bag-items{display:flex; flex-direction:column}
+.bag-item{
+display:grid; grid-template-columns:64px 1fr; gap:14px;
+padding:16px 0; border-bottom:1px solid var(--line);
+}
+.bag-item img{width:64px; height:64px; object-fit:cover; border-radius:14px}
+.bag-item .name{font-weight:900; font-size:18px; line-height:1.4}
+.bag-item .sub{color:var(--muted); font-size:15px}
+.bag-item .line2{
+display:flex; align-items:center; gap:12px; margin-top:10px; flex-wrap:wrap;
+}
+.qty{display:inline-flex; align-items:center; gap:4px}
+.qty button{
+width:44px; height:44px; border-radius:999px; cursor:pointer;
+border:2px solid var(--line); background:var(--card); color:var(--ink);
+font-family:inherit; font-size:22px; font-weight:900; line-height:1;
+}
+.qty button:active{border-color:var(--gold); background:var(--gold-soft)}
+.qty .n{min-width:36px; text-align:center; font-size:19px; font-weight:900}
+.bag-item .amt{font-family:"Noto Serif TC",serif; font-size:21px; font-weight:900; margin-left:auto}
+.bag-item .remove{
+background:none; border:none; cursor:pointer; padding:10px 4px;
+color:var(--muted); font-family:inherit; font-size:15px; font-weight:700;
+text-decoration:underline; text-underline-offset:3px;
+}
+.bag-empty{text-align:center; padding:28px 8px 8px; color:var(--muted)}
+.bag-empty svg{width:64px; height:64px; stroke:var(--gold); fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
+.bag-empty .t{font-family:"Noto Serif TC",serif; font-size:22px; font-weight:900; color:var(--ink); margin:10px 0 4px}
+.bag-breakdown{padding:16px 0 2px; display:flex; flex-direction:column; gap:6px}
+.bag-breakdown .row-b{display:flex; justify-content:space-between; gap:14px; font-size:16px; color:var(--muted); font-weight:700}
+.bag-breakdown .row-b.discount{color:var(--gold-deep)}
+.bag-breakdown .promo-hint{background:var(--gold-soft); color:var(--gold-deep); border-radius:12px; padding:10px 14px; font-size:15px; font-weight:900; line-height:1.55; margin-top:6px}
+.bag-total{
+display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+padding:18px 0 4px;
+}
+.bag-total .label{font-size:17px; font-weight:900}
+.bag-total .label .note{display:block; font-size:14px; font-weight:700; color:var(--muted)}
+.bag-total .amt{font-family:"Noto Serif TC",serif; font-size:30px; font-weight:900; white-space:nowrap}
+.sheet textarea.bag-text{min-height:210px; margin-top:14px}
+.sheet .btn{padding:14px 12px; white-space:nowrap}
+
+/* ---------- 收貨資訊表單 ---------- */
+.order-form{margin-top:18px; padding-top:18px; border-top:1px solid var(--line)}
+.order-form .form-t{font-family:"Noto Serif TC",serif; font-size:20px; font-weight:900; margin-bottom:4px}
+.order-form .form-s{color:var(--muted); font-size:15px; margin-bottom:14px}
+.ship-choice{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px}
+.ship-choice button{
+min-height:72px; padding:12px 8px; border-radius:16px; cursor:pointer;
+border:2px solid var(--line); background:var(--bg); color:var(--ink);
+font-family:inherit; text-align:center; line-height:1.35;
+-webkit-tap-highlight-color:transparent;
+}
+.ship-choice button .big{display:block; font-size:19px; font-weight:900}
+.ship-choice button .small{display:block; font-size:14px; font-weight:700; color:var(--muted); margin-top:2px}
+.ship-choice button.active{border-color:var(--gold); background:var(--gold-soft)}
+.ship-choice button.active .small{color:var(--gold-deep)}
+.field{margin-bottom:14px}
+.field label{display:block; font-size:17px; font-weight:900; margin-bottom:6px}
+.field label .req{color:var(--gold-deep); font-size:14px; font-weight:700}
+.field input{
+width:100%; min-height:58px; padding:14px 16px;
+font:inherit; font-size:19px; color:var(--ink);
+background:var(--bg); border:2px solid var(--line); border-radius:16px;
+}
+.field input:focus{outline:none; border-color:var(--gold)}
+.field input.invalid{border-color:#c0392b}
+.brand-choice{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px}
+.brand-choice button{
+min-height:54px; padding:10px 8px; border-radius:999px; cursor:pointer;
+border:2px solid var(--line); background:var(--bg); color:var(--ink);
+font-family:inherit; font-size:18px; font-weight:900;
+-webkit-tap-highlight-color:transparent;
+}
+.brand-choice button.active{border-color:var(--gold); background:var(--gold-soft); color:var(--gold-deep)}
+.form-error{color:#c0392b; font-weight:900; font-size:16px; min-height:1.5em; margin-top:2px}
+@media (prefers-color-scheme: dark){.form-error{color:#ff9d8a}.field input.invalid{border-color:#ff9d8a}}
+
+/* ---------- order sheet ---------- */
+.sheet-back{
+position:fixed; inset:0; z-index:60; background:rgba(15,11,7,.62);
+display:none; align-items:flex-end; justify-content:center;
+}
+.sheet-back.open{display:flex}
+.sheet{
+background:var(--card); color:var(--ink); width:100%; max-width:560px;
+border-radius:26px 26px 0 0; padding:28px 24px calc(28px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+}
+@media (min-width:640px){
+.sheet-back{align-items:center; padding:20px}
+.sheet{border-radius:26px}
+}
+.sheet h3{font-size:24px; font-weight:900; margin-bottom:8px}
+.sheet p{color:var(--muted); margin:0 0 16px; font-size:16px}
+.sheet textarea{
+width:100%; min-height:118px; resize:none;
+font:inherit; font-size:17px; line-height:1.6;
+background:var(--bg); color:var(--ink);
+border:1px solid var(--line); border-radius:16px; padding:16px;
+}
+.sheet .row{display:flex; gap:12px; margin-top:16px}
+.sheet .btn{flex:1}
+.btn-line{background:transparent; border-color:var(--line); color:var(--ink)}
+.copied{color:var(--gold-deep); font-weight:900; text-align:center; margin-top:14px; min-height:1.5em; font-size:16px}
+</style>
+<script src="assets/imgs-0.js"></script>
+<script src="assets/imgs-1.js"></script>
+<script src="assets/imgs-2.js"></script>
+<script src="assets/imgs-3.js"></script>
+<script src="assets/imgs-4.js"></script>
+<script src="assets/imgs-5.js"></script>
+<script src="assets/imgs-6.js"></script></head>
+<body>
+
+<header class="hero">
+<div class="hero-inner">
+<div class="hero-copy">
+<h1>原創獨家選款<br><span class="g">小眾獨特品味</span></h1>
+<p class="subtitle">18K金<span style="color:var(--dark)">色</span>鍍層厚度穩固　真金般質感<br><span class="g">保色持久　高品質工藝不易褪色</span></p>
+<p class="lead">不撞款的設計<br>日常、聚會、通勤、送禮都合適～<br>日常佩戴沒負擔，不怕丟、不怕碰！</p>
+<div class="promo">
+<span class="tiers">全場任選 <span class="off">1件NT$1,980</span>・<span class="off">2件85折</span>・<span class="off">3件8折</span></span>
+</div>
+<p class="assurance"><span>七日鑑賞期</span><span>免運放心購</span></p>
+</div>
+</div>
+</header>
+
+<nav class="catnav" aria-label="首飾分類">
+<div class="wrap">
+<a href="#bangles">手鐲<span class="n">30款</span></a>
+<a href="#necklaces">項鍊<span class="n">30款</span></a>
+</div>
+</nav>
+
+<div class="trust">
+<div class="wrap">
+<div class="item">
+<svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
+<div class="t">超商取貨付款</div>
+<div class="s">7-ELEVEN／全家・免運費</div>
+</div>
+<div class="item">
+<svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg>
+<div class="t">黑貓宅配到府</div>
+<div class="s">送到家・貨到付款・免運費</div>
+</div>
+<div class="item">
+<svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8a2.8 2.8 0 1 1 2.8-2.8C14.8 7 12 8 12 8zm0 0a2.8 2.8 0 1 0-2.8-2.8C9.2 7 12 8 12 8z"/></svg>
+<div class="t">獨家選款・不撞款</div>
+<div class="s">小眾獨特品味・禮盒包裝</div>
+</div>
+<div class="item">
+<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+<div class="t">高品質工藝・保色持久</div>
+<div class="s">真空電鍍 PVD・鍍層厚度穩固</div>
+</div>
+</div>
+</div>
+
+<main class="wrap">
+
+
+<section id="bangles">
+<div class="sec-head">
+<div class="kicker">手 鐲 區</div>
+<h2>手鐲</h2>
+<p>原創獨家選款，小眾獨特品味，戴出去不容易撞款。18K金色鍍層、保色持久，戴出貴氣感，襯得手更秀氣。看到喜歡的先加入購物袋，繼續慢慢看，挑完再一起訂購。</p>
+</div>
+
+<div class="grid">
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="0" alt="A01 金色與銀色錘紋手鐲同框" />
+<span class="code">款號 A01</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A01 錘紋寬版開口手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A01 錘紋寬版開口手鐲・金色與銀色錘紋手鐲同框"
+data-img-src="0" data-alt="A01 金色與銀色錘紋手鐲同框">
+<img data-img="0" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A01 錘紋寬版開口手鐲・錘紋寬版手鐲佩戴效果"
+data-img-src="1" data-alt="A01 錘紋寬版手鐲佩戴效果">
+<img data-img="1" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A01 錘紋寬版開口手鐲・錘紋手鐲掛架細節特寫"
+data-img-src="2" data-alt="A01 錘紋手鐲掛架細節特寫">
+<img data-img="2" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A01 錘紋寬版開口手鐲・金色錘紋手鐲尺寸圖"
+data-img-src="3" data-alt="A01 金色錘紋手鐲尺寸圖">
+<img data-img="3" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A01 錘紋寬版開口手鐲・銀色錘紋手鐲尺寸圖"
+data-img-src="4" data-alt="A01 銀色錘紋手鐲尺寸圖">
+<img data-img="4" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>錘紋寬版開口手鐲</h3>
+<p class="desc">手工感錘紋寬版，18K金色光澤沉穩大方，戴起來有份量、很顯氣場，單戴就很體面。金色、銀色兩色可選，開口設計好穿戴；下單時私訊告訴我們要哪一色。</p>
+<div class="specs"><span>錘紋質感</span><span>18K金色光澤／銀色</span><span>保色持久</span><span>內直徑約6.0cm</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A01"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A01 錘紋寬版開口手鐲」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="5" alt="A02 金色與銀色蛇骨鏈手鐲同框" />
+<span class="code">款號 A02</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A02 蛇骨鏈多層手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A02 蛇骨鏈多層手鐲・金色與銀色蛇骨鏈手鐲同框"
+data-img-src="5" data-alt="A02 金色與銀色蛇骨鏈手鐲同框">
+<img data-img="5" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A02 蛇骨鏈多層手鐲・金色蛇骨鏈多層手鐲特寫"
+data-img-src="6" data-alt="A02 金色蛇骨鏈多層手鐲特寫">
+<img data-img="6" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A02 蛇骨鏈多層手鐲・蛇骨鏈多層手鐲白底全圖"
+data-img-src="7" data-alt="A02 蛇骨鏈多層手鐲白底全圖">
+<img data-img="7" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A02 蛇骨鏈多層手鐲・金色蛇骨鏈手鐲佩戴效果"
+data-img-src="8" data-alt="A02 金色蛇骨鏈手鐲佩戴效果">
+<img data-img="8" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A02 蛇骨鏈多層手鐲・銀色蛇骨鏈手鐲佩戴效果"
+data-img-src="9" data-alt="A02 銀色蛇骨鏈手鐲佩戴效果">
+<img data-img="9" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>蛇骨鏈多層手鐲</h3>
+<p class="desc">蛇骨鏈多層纏繞，一隻就戴出疊戴的層次感，18K金色光澤亮眼又不浮誇，日常、聚會都合適。金色、銀色兩色可選，下單時私訊告訴我們要哪一色。</p>
+<div class="specs"><span>多層疊戴感</span><span>18K金色光澤／銀色</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A02"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A02 蛇骨鏈多層手鐲」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="10" alt="A03 星月鋯石細手鐲三款同框" />
+<span class="code">款號 A03</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A03 星月鋯石細手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A03 星月鋯石細手鐲・星月鋯石細手鐲三款同框"
+data-img-src="10" data-alt="A03 星月鋯石細手鐲三款同框">
+<img data-img="10" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A03 星月鋯石細手鐲・星月鋯石細手鐲疊戴佩戴效果"
+data-img-src="11" data-alt="A03 星月鋯石細手鐲疊戴佩戴效果">
+<img data-img="11" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A03 星月鋯石細手鐲・鑲鑽細手鐲尺寸圖"
+data-img-src="12" data-alt="A03 鑲鑽細手鐲尺寸圖">
+<img data-img="12" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A03 星月鋯石細手鐲・星星開口手鐲尺寸圖"
+data-img-src="13" data-alt="A03 星星開口手鐲尺寸圖">
+<img data-img="13" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A03 星月鋯石細手鐲・花形鑲鑽手鐲尺寸圖"
+data-img-src="14" data-alt="A03 花形鑲鑽手鐲尺寸圖">
+<img data-img="14" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>星月鋯石細手鐲</h3>
+<p class="desc">細版鐲身點綴星月與鋯石，18K金色光澤秀氣閃亮，襯得手腕更纖細，疊戴也好看。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>秀氣閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>內直徑約6.0cm</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A03"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A03 星月鋯石細手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="15" alt="A04 簡約鑲鑽素圈手鐲四款同框" />
+<span class="code">款號 A04</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A04 簡約鑲鑽素圈手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A04 簡約鑲鑽素圈手鐲・簡約鑲鑽素圈手鐲四款同框"
+data-img-src="15" data-alt="A04 簡約鑲鑽素圈手鐲四款同框">
+<img data-img="15" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A04 簡約鑲鑽素圈手鐲・鑲鑽素圈手鐲疊戴佩戴效果"
+data-img-src="16" data-alt="A04 鑲鑽素圈手鐲疊戴佩戴效果">
+<img data-img="16" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A04 簡約鑲鑽素圈手鐲・滿鑽素圈手鐲尺寸圖"
+data-img-src="17" data-alt="A04 滿鑽素圈手鐲尺寸圖">
+<img data-img="17" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A04 簡約鑲鑽素圈手鐲・花紋鑲鑽素圈手鐲尺寸圖"
+data-img-src="18" data-alt="A04 花紋鑲鑽素圈手鐲尺寸圖">
+<img data-img="18" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A04 簡約鑲鑽素圈手鐲・愛心鑲鑽素圈手鐲尺寸圖"
+data-img-src="19" data-alt="A04 愛心鑲鑽素圈手鐲尺寸圖">
+<img data-img="19" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A04 簡約鑲鑽素圈手鐲・素圈鑲鑽手鐲尺寸圖"
+data-img-src="20" data-alt="A04 素圈鑲鑽手鐲尺寸圖">
+<img data-img="20" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>簡約鑲鑽素圈手鐲</h3>
+<p class="desc">簡約素圈鑲上小鑽，18K金色光澤低調有質感，通勤、日常、送禮都體面，怎麼搭都不出錯。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>低調有質感</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A04"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A04 簡約鑲鑽素圈手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="21" alt="A05 花朵鋯石開口手鐲同框" />
+<span class="code">款號 A05</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A05 花朵鋯石開口手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A05 花朵鋯石開口手鐲・花朵鋯石開口手鐲同框"
+data-img-src="21" data-alt="A05 花朵鋯石開口手鐲同框">
+<img data-img="21" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A05 花朵鋯石開口手鐲・花朵鋯石手鐲佩戴效果"
+data-img-src="22" data-alt="A05 花朵鋯石手鐲佩戴效果">
+<img data-img="22" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A05 花朵鋯石開口手鐲・鋯石圓珠開口手鐲尺寸圖"
+data-img-src="23" data-alt="A05 鋯石圓珠開口手鐲尺寸圖">
+<img data-img="23" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A05 花朵鋯石開口手鐲・花朵鋯石開口手鐲尺寸圖"
+data-img-src="24" data-alt="A05 花朵鋯石開口手鐲尺寸圖">
+<img data-img="24" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A05 花朵鋯石開口手鐲・貝殼鋯石開口手鐲尺寸圖"
+data-img-src="25" data-alt="A05 貝殼鋯石開口手鐲尺寸圖">
+<img data-img="25" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>花朵鋯石開口手鐲</h3>
+<p class="desc">開口鐲身點綴花朵與鋯石，18K金色光澤溫柔大方，戴出女人味，配洋裝、襯衫都好看。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>溫柔氣質</span><span>18K金色光澤</span><span>保色持久</span><span>開口好穿戴</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A05"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A05 花朵鋯石開口手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="26" alt="A06 鑲鑽寬手鐲疊戴組合" />
+<span class="code">款號 A06</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A06 疊戴鑲鑽寬手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A06 疊戴鑲鑽寬手鐲・鑲鑽寬手鐲疊戴組合"
+data-img-src="26" data-alt="A06 鑲鑽寬手鐲疊戴組合">
+<img data-img="26" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A06 疊戴鑲鑽寬手鐲・鑲鑽寬手鐲手持疊戴效果"
+data-img-src="27" data-alt="A06 鑲鑽寬手鐲手持疊戴效果">
+<img data-img="27" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A06 疊戴鑲鑽寬手鐲・鑲鑽寬手鐲五款同框"
+data-img-src="28" data-alt="A06 鑲鑽寬手鐲五款同框">
+<img data-img="28" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A06 疊戴鑲鑽寬手鐲・十字紋手鐲尺寸圖"
+data-img-src="29" data-alt="A06 十字紋手鐲尺寸圖">
+<img data-img="29" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A06 疊戴鑲鑽寬手鐲・細紋手鐲尺寸圖"
+data-img-src="30" data-alt="A06 細紋手鐲尺寸圖">
+<img data-img="30" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A06 疊戴鑲鑽寬手鐲・鑲鑽寬版手鐲尺寸圖"
+data-img-src="31" data-alt="A06 鑲鑽寬版手鐲尺寸圖">
+<img data-img="31" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>疊戴鑲鑽寬手鐲</h3>
+<p class="desc">寬版鐲身鑲鑽又有紋理，18K金色光澤貴氣大方，幾只疊戴層次十足，聚會拍照特別好看。圖中為同系列不同款式與疊戴示意，單只計價，喜歡哪一款、想怎麼搭，私訊我們幫你確認。</p>
+<div class="specs"><span>疊戴有層次</span><span>18K金色光澤</span><span>保色持久</span><span>內直徑約6.0cm</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A06"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A06 疊戴鑲鑽寬手鐲」NT$1,980（款式與搭配請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="32" alt="A07 愛心鋯石細手鐲三款同框" />
+<span class="code">款號 A07</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A07 愛心鋯石細手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A07 愛心鋯石細手鐲・愛心鋯石細手鐲三款同框"
+data-img-src="32" data-alt="A07 愛心鋯石細手鐲三款同框">
+<img data-img="32" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A07 愛心鋯石細手鐲・愛心鋯石手鐲手持特寫"
+data-img-src="33" data-alt="A07 愛心鋯石手鐲手持特寫">
+<img data-img="33" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A07 愛心鋯石細手鐲・愛心鋯石手鐲尺寸圖"
+data-img-src="34" data-alt="A07 愛心鋯石手鐲尺寸圖">
+<img data-img="34" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A07 愛心鋯石細手鐲・大愛心鋯石手鐲尺寸圖"
+data-img-src="35" data-alt="A07 大愛心鋯石手鐲尺寸圖">
+<img data-img="35" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A07 愛心鋯石細手鐲・小圓鑽細手鐲尺寸圖"
+data-img-src="36" data-alt="A07 小圓鑽細手鐲尺寸圖">
+<img data-img="36" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>愛心鋯石細手鐲</h3>
+<p class="desc">細版鐲身排滿愛心與鋯石，18K金色光澤秀氣閃亮，戴起來溫柔又有存在感，疊戴也好看。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>秀氣閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>內直徑約5.9–6.1cm</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A07"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A07 愛心鋯石細手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="37" alt="A08 竹節圓珠開口手鐲多款同框" />
+<span class="code">款號 A08</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A08 竹節圓珠開口手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A08 竹節圓珠開口手鐲・竹節圓珠開口手鐲多款同框"
+data-img-src="37" data-alt="A08 竹節圓珠開口手鐲多款同框">
+<img data-img="37" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A08 竹節圓珠開口手鐲・竹節圓珠手鐲疊放效果"
+data-img-src="38" data-alt="A08 竹節圓珠手鐲疊放效果">
+<img data-img="38" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A08 竹節圓珠開口手鐲・圓珠手鐲尺寸圖"
+data-img-src="39" data-alt="A08 圓珠手鐲尺寸圖">
+<img data-img="39" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A08 竹節圓珠開口手鐲・鑲鑽開口手鐲尺寸圖"
+data-img-src="40" data-alt="A08 鑲鑽開口手鐲尺寸圖">
+<img data-img="40" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A08 竹節圓珠開口手鐲・珍珠開口手鐲尺寸圖"
+data-img-src="41" data-alt="A08 珍珠開口手鐲尺寸圖">
+<img data-img="41" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>竹節圓珠開口手鐲</h3>
+<p class="desc">竹節、圓珠與開口造型，18K金色光澤沉穩大方，有份量又不浮誇，日常配戴很顯氣質。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>沉穩大方</span><span>18K金色光澤</span><span>保色持久</span><span>內圍約16–17cm</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A08"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A08 竹節圓珠開口手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="42" alt="A09 橢圓鋯石素面手鐲同框" />
+<span class="code">款號 A09</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A09 橢圓鋯石素面手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A09 橢圓鋯石素面手鐲・橢圓鋯石素面手鐲同框"
+data-img-src="42" data-alt="A09 橢圓鋯石素面手鐲同框">
+<img data-img="42" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A09 橢圓鋯石素面手鐲・橢圓鋯石手鐲四款同框"
+data-img-src="43" data-alt="A09 橢圓鋯石手鐲四款同框">
+<img data-img="43" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A09 橢圓鋯石素面手鐲・香檳色橢圓鋯石手鐲尺寸圖"
+data-img-src="44" data-alt="A09 香檳色橢圓鋯石手鐲尺寸圖">
+<img data-img="44" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A09 橢圓鋯石素面手鐲・白色橢圓鋯石手鐲尺寸圖"
+data-img-src="45" data-alt="A09 白色橢圓鋯石手鐲尺寸圖">
+<img data-img="45" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A09 橢圓鋯石素面手鐲・圓珠鋯石手鐲尺寸圖"
+data-img-src="46" data-alt="A09 圓珠鋯石手鐲尺寸圖">
+<img data-img="46" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>橢圓鋯石素面手鐲</h3>
+<p class="desc">素面鐲身配上橢圓鋯石，18K金色光澤簡約貴氣，襯得手腕更秀氣，聚會、送禮都體面。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>簡約貴氣</span><span>18K金色光澤</span><span>保色持久</span><span>內直徑約6.0cm</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A09"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A09 橢圓鋯石素面手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="47" alt="A10 圓珠琺瑯細手鐲多色同框" />
+<span class="code">款號 A10</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A10 圓珠琺瑯細手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A10 圓珠琺瑯細手鐲・圓珠琺瑯細手鐲多色同框"
+data-img-src="47" data-alt="A10 圓珠琺瑯細手鐲多色同框">
+<img data-img="47" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A10 圓珠琺瑯細手鐲・圓珠琺瑯手鐲疊戴佩戴效果"
+data-img-src="48" data-alt="A10 圓珠琺瑯手鐲疊戴佩戴效果">
+<img data-img="48" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A10 圓珠琺瑯細手鐲・金色圓珠細手鐲尺寸圖"
+data-img-src="49" data-alt="A10 金色圓珠細手鐲尺寸圖">
+<img data-img="49" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A10 圓珠琺瑯細手鐲・鑲鑽圓珠細手鐲尺寸圖"
+data-img-src="50" data-alt="A10 鑲鑽圓珠細手鐲尺寸圖">
+<img data-img="50" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A10 圓珠琺瑯細手鐲・紅色琺瑯圓珠手鐲尺寸圖"
+data-img-src="51" data-alt="A10 紅色琺瑯圓珠手鐲尺寸圖">
+<img data-img="51" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>圓珠琺瑯細手鐲</h3>
+<p class="desc">圓珠細鐲配上彩色琺瑯，18K金色光澤亮眼有活力，幾只疊戴層次十足，顏色任你搭。圖中為同系列多種顏色，喜歡哪一色，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>疊戴有層次</span><span>18K金色光澤／多色</span><span>保色持久</span><span>內直徑約6.0cm</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A10"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A10 圓珠琺瑯細手鐲」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="52" alt="A11 排鑽線條細手鐲四只同框" />
+<span class="code">款號 A11</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A11 排鑽線條細手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A11 排鑽線條細手鐲・排鑽線條細手鐲四只同框"
+data-img-src="52" data-alt="A11 排鑽線條細手鐲四只同框">
+<img data-img="52" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A11 排鑽線條細手鐲・排鑽線條手鐲手持特寫"
+data-img-src="53" data-alt="A11 排鑽線條手鐲手持特寫">
+<img data-img="53" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A11 排鑽線條細手鐲・排鑽線條手鐲佩戴效果"
+data-img-src="54" data-alt="A11 排鑽線條手鐲佩戴效果">
+<img data-img="54" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A11 排鑽線條細手鐲・排鑽線條手鐲尺寸圖"
+data-img-src="55" data-alt="A11 排鑽線條手鐲尺寸圖">
+<img data-img="55" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A11 排鑽線條細手鐲・排鑽線條手鐲白底全圖"
+data-img-src="56" data-alt="A11 排鑽線條手鐲白底全圖">
+<img data-img="56" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>排鑽線條細手鐲</h3>
+<p class="desc">細版鐲身加上一排小鑽與線條紋理，18K金色光澤低調有質感，通勤、日常、送禮都體面，怎麼搭都不出錯。</p>
+<div class="specs"><span>低調有質感</span><span>18K金色光澤</span><span>保色持久</span><span>內直徑約6.1cm</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A11"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A11 排鑽線條細手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="57" alt="A12 編織紋理手鐲四款同框" />
+<span class="code">款號 A12</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A12 編織紋理手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A12 編織紋理手鐲・編織紋理手鐲四款同框"
+data-img-src="57" data-alt="A12 編織紋理手鐲四款同框">
+<img data-img="57" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A12 編織紋理手鐲・編織紋理手鐲疊放效果"
+data-img-src="58" data-alt="A12 編織紋理手鐲疊放效果">
+<img data-img="58" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A12 編織紋理手鐲・交叉編織手鐲尺寸圖"
+data-img-src="59" data-alt="A12 交叉編織手鐲尺寸圖">
+<img data-img="59" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A12 編織紋理手鐲・麻花編織手鐲尺寸圖"
+data-img-src="60" data-alt="A12 麻花編織手鐲尺寸圖">
+<img data-img="60" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A12 編織紋理手鐲・葉紋寬版手鐲尺寸圖"
+data-img-src="61" data-alt="A12 葉紋寬版手鐲尺寸圖">
+<img data-img="61" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>編織紋理手鐲</h3>
+<p class="desc">編織與雕紋鐲身，18K金色光澤紮實有份量，戴起來貴氣大方，單戴就很有氣場。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>紮實有份量</span><span>18K金色光澤</span><span>保色持久</span><span>內直徑約5.9–6.1cm</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A12"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A12 編織紋理手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="62" alt="A13 簡約素圈細手鐲同框" />
+<span class="code">款號 A13</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A13 簡約素圈細手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A13 簡約素圈細手鐲・簡約素圈細手鐲同框"
+data-img-src="62" data-alt="A13 簡約素圈細手鐲同框">
+<img data-img="62" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A13 簡約素圈細手鐲・金色素圈細手鐲佩戴效果"
+data-img-src="63" data-alt="A13 金色素圈細手鐲佩戴效果">
+<img data-img="63" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A13 簡約素圈細手鐲・玫瑰金色素圈細手鐲佩戴效果"
+data-img-src="64" data-alt="A13 玫瑰金色素圈細手鐲佩戴效果">
+<img data-img="64" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A13 簡約素圈細手鐲・銀色素圈細手鐲佩戴效果"
+data-img-src="65" data-alt="A13 銀色素圈細手鐲佩戴效果">
+<img data-img="65" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A13 簡約素圈細手鐲・三色素圈細手鐲疊戴效果"
+data-img-src="66" data-alt="A13 三色素圈細手鐲疊戴效果">
+<img data-img="66" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>簡約素圈細手鐲</h3>
+<p class="desc">簡約素圈細鐲，線條乾淨俐落，單戴秀氣、疊戴有層次，日常怎麼搭都體面。金色、玫瑰金色、銀色三色可選，下單時私訊告訴我們要哪一色。</p>
+<div class="specs"><span>乾淨俐落</span><span>金色／玫瑰金色／銀色</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A13"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A13 簡約素圈細手鐲」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="67" alt="A14 星月愛心開口手鐲" loading="lazy" />
+<span class="code">款號 A14</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A14 星月愛心開口手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A14 星月愛心開口手鐲・星月愛心開口手鐲"
+data-img-src="67" data-alt="A14 星月愛心開口手鐲">
+<img data-img="67" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A14 星月愛心開口手鐲・星月愛心開口手鐲細節圖2"
+data-img-src="68" data-alt="A14 星月愛心開口手鐲細節圖2">
+<img data-img="68" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A14 星月愛心開口手鐲・星月愛心開口手鐲細節圖3"
+data-img-src="69" data-alt="A14 星月愛心開口手鐲細節圖3">
+<img data-img="69" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A14 星月愛心開口手鐲・星月愛心開口手鐲細節圖4"
+data-img-src="70" data-alt="A14 星月愛心開口手鐲細節圖4">
+<img data-img="70" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A14 星月愛心開口手鐲・星月愛心開口手鐲細節圖5"
+data-img-src="71" data-alt="A14 星月愛心開口手鐲細節圖5">
+<img data-img="71" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>星月愛心開口手鐲</h3>
+<p class="desc">星月與愛心點綴開口鐲身，18K金色光澤秀氣閃亮，戴起來溫柔又有存在感，開口設計好穿戴。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>秀氣閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>開口好穿戴</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A14"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A14 星月愛心開口手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="72" alt="A15 多圈疊戴素圈手鐲" loading="lazy" />
+<span class="code">款號 A15</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A15 多圈疊戴素圈手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A15 多圈疊戴素圈手鐲・多圈疊戴素圈手鐲"
+data-img-src="72" data-alt="A15 多圈疊戴素圈手鐲">
+<img data-img="72" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A15 多圈疊戴素圈手鐲・多圈疊戴素圈手鐲細節圖2"
+data-img-src="73" data-alt="A15 多圈疊戴素圈手鐲細節圖2">
+<img data-img="73" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A15 多圈疊戴素圈手鐲・多圈疊戴素圈手鐲細節圖3"
+data-img-src="74" data-alt="A15 多圈疊戴素圈手鐲細節圖3">
+<img data-img="74" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A15 多圈疊戴素圈手鐲・多圈疊戴素圈手鐲細節圖4"
+data-img-src="75" data-alt="A15 多圈疊戴素圈手鐲細節圖4">
+<img data-img="75" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A15 多圈疊戴素圈手鐲・多圈疊戴素圈手鐲細節圖5"
+data-img-src="76" data-alt="A15 多圈疊戴素圈手鐲細節圖5">
+<img data-img="76" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>多圈疊戴素圈手鐲</h3>
+<p class="desc">多圈素圈疊戴設計，一隻就戴出層次感，18K金色光澤沉穩大方，日常、聚會都合適。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>疊戴有層次</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A15"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A15 多圈疊戴素圈手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="77" alt="A16 簡約光面素圈手鐲" loading="lazy" />
+<span class="code">款號 A16</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A16 簡約光面素圈手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A16 簡約光面素圈手鐲・簡約光面素圈手鐲"
+data-img-src="77" data-alt="A16 簡約光面素圈手鐲">
+<img data-img="77" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A16 簡約光面素圈手鐲・簡約光面素圈手鐲細節圖2"
+data-img-src="78" data-alt="A16 簡約光面素圈手鐲細節圖2">
+<img data-img="78" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A16 簡約光面素圈手鐲・簡約光面素圈手鐲細節圖3"
+data-img-src="79" data-alt="A16 簡約光面素圈手鐲細節圖3">
+<img data-img="79" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A16 簡約光面素圈手鐲・簡約光面素圈手鐲細節圖4"
+data-img-src="80" data-alt="A16 簡約光面素圈手鐲細節圖4">
+<img data-img="80" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A16 簡約光面素圈手鐲・簡約光面素圈手鐲細節圖5"
+data-img-src="81" data-alt="A16 簡約光面素圈手鐲細節圖5">
+<img data-img="81" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>簡約光面素圈手鐲</h3>
+<p class="desc">簡約光面素圈，線條乾淨俐落，18K金色光澤低調有質感，單戴秀氣、疊戴也好看。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>乾淨俐落</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A16"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A16 簡約光面素圈手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="82" alt="A17 羅馬數字寬版手鐲" loading="lazy" />
+<span class="code">款號 A17</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A17 羅馬數字寬版手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A17 羅馬數字寬版手鐲・羅馬數字寬版手鐲"
+data-img-src="82" data-alt="A17 羅馬數字寬版手鐲">
+<img data-img="82" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A17 羅馬數字寬版手鐲・羅馬數字寬版手鐲細節圖2"
+data-img-src="83" data-alt="A17 羅馬數字寬版手鐲細節圖2">
+<img data-img="83" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A17 羅馬數字寬版手鐲・羅馬數字寬版手鐲細節圖3"
+data-img-src="84" data-alt="A17 羅馬數字寬版手鐲細節圖3">
+<img data-img="84" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A17 羅馬數字寬版手鐲・羅馬數字寬版手鐲細節圖4"
+data-img-src="85" data-alt="A17 羅馬數字寬版手鐲細節圖4">
+<img data-img="85" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A17 羅馬數字寬版手鐲・羅馬數字寬版手鐲細節圖5"
+data-img-src="86" data-alt="A17 羅馬數字寬版手鐲細節圖5">
+<img data-img="86" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>羅馬數字寬版手鐲</h3>
+<p class="desc">寬版鐲身刻上羅馬數字，18K金色光澤沉穩大方，戴起來有份量、很顯氣場，單戴就很體面。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>寬版有份量</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A17"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A17 羅馬數字寬版手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="87" alt="A18 交叉鑲鑽手鐲" loading="lazy" />
+<span class="code">款號 A18</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A18 交叉鑲鑽手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A18 交叉鑲鑽手鐲・交叉鑲鑽手鐲"
+data-img-src="87" data-alt="A18 交叉鑲鑽手鐲">
+<img data-img="87" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A18 交叉鑲鑽手鐲・交叉鑲鑽手鐲細節圖2"
+data-img-src="88" data-alt="A18 交叉鑲鑽手鐲細節圖2">
+<img data-img="88" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A18 交叉鑲鑽手鐲・交叉鑲鑽手鐲細節圖3"
+data-img-src="89" data-alt="A18 交叉鑲鑽手鐲細節圖3">
+<img data-img="89" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A18 交叉鑲鑽手鐲・交叉鑲鑽手鐲細節圖4"
+data-img-src="90" data-alt="A18 交叉鑲鑽手鐲細節圖4">
+<img data-img="90" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A18 交叉鑲鑽手鐲・交叉鑲鑽手鐲細節圖5"
+data-img-src="91" data-alt="A18 交叉鑲鑽手鐲細節圖5">
+<img data-img="91" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>交叉鑲鑽手鐲</h3>
+<p class="desc">交叉線條鑲上小鑽，18K金色光澤秀氣閃亮，襯得手腕更纖細，日常配戴很顯氣質。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>秀氣閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A18"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A18 交叉鑲鑽手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="92" alt="A19 四葉草多款手鐲" loading="lazy" />
+<span class="code">款號 A19</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A19 四葉草多款手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A19 四葉草多款手鐲・四葉草多款手鐲"
+data-img-src="92" data-alt="A19 四葉草多款手鐲">
+<img data-img="92" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A19 四葉草多款手鐲・四葉草多款手鐲細節圖2"
+data-img-src="93" data-alt="A19 四葉草多款手鐲細節圖2">
+<img data-img="93" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A19 四葉草多款手鐲・四葉草多款手鐲細節圖3"
+data-img-src="94" data-alt="A19 四葉草多款手鐲細節圖3">
+<img data-img="94" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A19 四葉草多款手鐲・四葉草多款手鐲細節圖4"
+data-img-src="95" data-alt="A19 四葉草多款手鐲細節圖4">
+<img data-img="95" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A19 四葉草多款手鐲・四葉草多款手鐲細節圖5"
+data-img-src="96" data-alt="A19 四葉草多款手鐲細節圖5">
+<img data-img="96" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>四葉草多款手鐲</h3>
+<p class="desc">四葉草造型多款可選，18K金色光澤溫柔大方，戴出好氣色，配洋裝、襯衫都好看。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>溫柔氣質</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A19"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A19 四葉草多款手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="97" alt="A20 四葉草貝母手鐲" loading="lazy" />
+<span class="code">款號 A20</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A20 四葉草貝母手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A20 四葉草貝母手鐲・四葉草貝母手鐲"
+data-img-src="97" data-alt="A20 四葉草貝母手鐲">
+<img data-img="97" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A20 四葉草貝母手鐲・四葉草貝母手鐲細節圖2"
+data-img-src="98" data-alt="A20 四葉草貝母手鐲細節圖2">
+<img data-img="98" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A20 四葉草貝母手鐲・四葉草貝母手鐲細節圖3"
+data-img-src="99" data-alt="A20 四葉草貝母手鐲細節圖3">
+<img data-img="99" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A20 四葉草貝母手鐲・四葉草貝母手鐲細節圖4"
+data-img-src="100" data-alt="A20 四葉草貝母手鐲細節圖4">
+<img data-img="100" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>四葉草貝母手鐲</h3>
+<p class="desc">四葉草配上貝母光澤，18K金色光澤溫柔貴氣，襯得手更秀氣，聚會、送禮都體面。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>溫柔貴氣</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A20"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A20 四葉草貝母手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="101" alt="A21 簡約字母扣手鐲" loading="lazy" />
+<span class="code">款號 A21</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A21 簡約字母扣手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A21 簡約字母扣手鐲・簡約字母扣手鐲"
+data-img-src="101" data-alt="A21 簡約字母扣手鐲">
+<img data-img="101" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A21 簡約字母扣手鐲・簡約字母扣手鐲細節圖2"
+data-img-src="102" data-alt="A21 簡約字母扣手鐲細節圖2">
+<img data-img="102" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A21 簡約字母扣手鐲・簡約字母扣手鐲細節圖3"
+data-img-src="103" data-alt="A21 簡約字母扣手鐲細節圖3">
+<img data-img="103" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A21 簡約字母扣手鐲・簡約字母扣手鐲細節圖4"
+data-img-src="104" data-alt="A21 簡約字母扣手鐲細節圖4">
+<img data-img="104" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>簡約字母扣手鐲</h3>
+<p class="desc">簡約鐲身配字母扣設計，18K金色光澤低調有質感，通勤、日常、送禮都體面。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>低調有質感</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A21"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A21 簡約字母扣手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="105" alt="A22 回紋鑲鑽寬手鐲" loading="lazy" />
+<span class="code">款號 A22</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A22 回紋鑲鑽寬手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A22 回紋鑲鑽寬手鐲・回紋鑲鑽寬手鐲"
+data-img-src="105" data-alt="A22 回紋鑲鑽寬手鐲">
+<img data-img="105" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A22 回紋鑲鑽寬手鐲・回紋鑲鑽寬手鐲細節圖2"
+data-img-src="106" data-alt="A22 回紋鑲鑽寬手鐲細節圖2">
+<img data-img="106" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A22 回紋鑲鑽寬手鐲・回紋鑲鑽寬手鐲細節圖3"
+data-img-src="107" data-alt="A22 回紋鑲鑽寬手鐲細節圖3">
+<img data-img="107" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A22 回紋鑲鑽寬手鐲・回紋鑲鑽寬手鐲細節圖4"
+data-img-src="108" data-alt="A22 回紋鑲鑽寬手鐲細節圖4">
+<img data-img="108" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>回紋鑲鑽寬手鐲</h3>
+<p class="desc">寬版鐲身回紋鑲鑽，18K金色光澤貴氣大方，戴起來有份量，聚會拍照特別好看。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>貴氣大方</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A22"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A22 回紋鑲鑽寬手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="109" alt="A23 三鑽光面手鐲" loading="lazy" />
+<span class="code">款號 A23</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A23 三鑽光面手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A23 三鑽光面手鐲・三鑽光面手鐲"
+data-img-src="109" data-alt="A23 三鑽光面手鐲">
+<img data-img="109" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A23 三鑽光面手鐲・三鑽光面手鐲細節圖2"
+data-img-src="110" data-alt="A23 三鑽光面手鐲細節圖2">
+<img data-img="110" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A23 三鑽光面手鐲・三鑽光面手鐲細節圖3"
+data-img-src="111" data-alt="A23 三鑽光面手鐲細節圖3">
+<img data-img="111" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>三鑽光面手鐲</h3>
+<p class="desc">光面鐲身點綴三顆小鑽，18K金色光澤簡約閃亮，低調中帶一點精緻，怎麼搭都不出錯。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>簡約閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A23"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A23 三鑽光面手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="112" alt="A24 疊戴鑲鑽寬手鐲" loading="lazy" />
+<span class="code">款號 A24</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A24 疊戴鑲鑽寬手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A24 疊戴鑲鑽寬手鐲・疊戴鑲鑽寬手鐲"
+data-img-src="112" data-alt="A24 疊戴鑲鑽寬手鐲">
+<img data-img="112" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A24 疊戴鑲鑽寬手鐲・疊戴鑲鑽寬手鐲細節圖2"
+data-img-src="113" data-alt="A24 疊戴鑲鑽寬手鐲細節圖2">
+<img data-img="113" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A24 疊戴鑲鑽寬手鐲・疊戴鑲鑽寬手鐲細節圖3"
+data-img-src="114" data-alt="A24 疊戴鑲鑽寬手鐲細節圖3">
+<img data-img="114" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A24 疊戴鑲鑽寬手鐲・疊戴鑲鑽寬手鐲細節圖4"
+data-img-src="115" data-alt="A24 疊戴鑲鑽寬手鐲細節圖4">
+<img data-img="115" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A24 疊戴鑲鑽寬手鐲・疊戴鑲鑽寬手鐲細節圖5"
+data-img-src="116" data-alt="A24 疊戴鑲鑽寬手鐲細節圖5">
+<img data-img="116" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>疊戴鑲鑽寬手鐲</h3>
+<p class="desc">寬版鐲身鑲鑽，18K金色光澤貴氣大方，幾只疊戴層次十足，單戴也很有存在感。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>疊戴有層次</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A24"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A24 疊戴鑲鑽寬手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="117" alt="A25 鏈條雙圈手鐲" loading="lazy" />
+<span class="code">款號 A25</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A25 鏈條雙圈手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A25 鏈條雙圈手鐲・鏈條雙圈手鐲"
+data-img-src="117" data-alt="A25 鏈條雙圈手鐲">
+<img data-img="117" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A25 鏈條雙圈手鐲・鏈條雙圈手鐲細節圖2"
+data-img-src="118" data-alt="A25 鏈條雙圈手鐲細節圖2">
+<img data-img="118" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A25 鏈條雙圈手鐲・鏈條雙圈手鐲細節圖3"
+data-img-src="119" data-alt="A25 鏈條雙圈手鐲細節圖3">
+<img data-img="119" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A25 鏈條雙圈手鐲・鏈條雙圈手鐲細節圖4"
+data-img-src="120" data-alt="A25 鏈條雙圈手鐲細節圖4">
+<img data-img="120" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>鏈條雙圈手鐲</h3>
+<p class="desc">鏈條雙圈設計，一隻戴出疊戴的層次感，18K金色光澤亮眼又不浮誇，日常百搭。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>雙圈層次感</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A25"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A25 鏈條雙圈手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="121" alt="A26 愛心鑲鑽細手鐲" loading="lazy" />
+<span class="code">款號 A26</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A26 愛心鑲鑽細手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A26 愛心鑲鑽細手鐲・愛心鑲鑽細手鐲"
+data-img-src="121" data-alt="A26 愛心鑲鑽細手鐲">
+<img data-img="121" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A26 愛心鑲鑽細手鐲・愛心鑲鑽細手鐲細節圖2"
+data-img-src="122" data-alt="A26 愛心鑲鑽細手鐲細節圖2">
+<img data-img="122" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A26 愛心鑲鑽細手鐲・愛心鑲鑽細手鐲細節圖3"
+data-img-src="123" data-alt="A26 愛心鑲鑽細手鐲細節圖3">
+<img data-img="123" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A26 愛心鑲鑽細手鐲・愛心鑲鑽細手鐲細節圖4"
+data-img-src="124" data-alt="A26 愛心鑲鑽細手鐲細節圖4">
+<img data-img="124" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>愛心鑲鑽細手鐲</h3>
+<p class="desc">細版鐲身點綴愛心與小鑽，18K金色光澤秀氣閃亮，戴起來溫柔又有存在感，疊戴也好看。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>秀氣閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A26"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A26 愛心鑲鑽細手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="125" alt="A27 簡約鏈節手鐲" loading="lazy" />
+<span class="code">款號 A27</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A27 簡約鏈節手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A27 簡約鏈節手鐲・簡約鏈節手鐲"
+data-img-src="125" data-alt="A27 簡約鏈節手鐲">
+<img data-img="125" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A27 簡約鏈節手鐲・簡約鏈節手鐲細節圖2"
+data-img-src="126" data-alt="A27 簡約鏈節手鐲細節圖2">
+<img data-img="126" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A27 簡約鏈節手鐲・簡約鏈節手鐲細節圖3"
+data-img-src="127" data-alt="A27 簡約鏈節手鐲細節圖3">
+<img data-img="127" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A27 簡約鏈節手鐲・簡約鏈節手鐲細節圖4"
+data-img-src="128" data-alt="A27 簡約鏈節手鐲細節圖4">
+<img data-img="128" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>簡約鏈節手鐲</h3>
+<p class="desc">簡約鏈節造型，線條乾淨俐落，18K金色光澤低調有質感，通勤、日常都體面。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>乾淨俐落</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A27"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A27 簡約鏈節手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="129" alt="A28 扭紋鑲鑽手鐲" loading="lazy" />
+<span class="code">款號 A28</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A28 扭紋鑲鑽手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A28 扭紋鑲鑽手鐲・扭紋鑲鑽手鐲"
+data-img-src="129" data-alt="A28 扭紋鑲鑽手鐲">
+<img data-img="129" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A28 扭紋鑲鑽手鐲・扭紋鑲鑽手鐲細節圖2"
+data-img-src="130" data-alt="A28 扭紋鑲鑽手鐲細節圖2">
+<img data-img="130" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>扭紋鑲鑽手鐲</h3>
+<p class="desc">扭紋鐲身鑲上小鑽，18K金色光澤閃亮有層次，襯得手腕更秀氣，聚會、送禮都合適。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>閃亮有層次</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A28"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A28 扭紋鑲鑽手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="131" alt="A29 彩色琺瑯素圈手鐲" loading="lazy" />
+<span class="code">款號 A29</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A29 彩色琺瑯素圈手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A29 彩色琺瑯素圈手鐲・彩色琺瑯素圈手鐲"
+data-img-src="131" data-alt="A29 彩色琺瑯素圈手鐲">
+<img data-img="131" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A29 彩色琺瑯素圈手鐲・彩色琺瑯素圈手鐲細節圖2"
+data-img-src="132" data-alt="A29 彩色琺瑯素圈手鐲細節圖2">
+<img data-img="132" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A29 彩色琺瑯素圈手鐲・彩色琺瑯素圈手鐲細節圖3"
+data-img-src="133" data-alt="A29 彩色琺瑯素圈手鐲細節圖3">
+<img data-img="133" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A29 彩色琺瑯素圈手鐲・彩色琺瑯素圈手鐲細節圖4"
+data-img-src="134" data-alt="A29 彩色琺瑯素圈手鐲細節圖4">
+<img data-img="134" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A29 彩色琺瑯素圈手鐲・彩色琺瑯素圈手鐲細節圖5"
+data-img-src="135" data-alt="A29 彩色琺瑯素圈手鐲細節圖5">
+<img data-img="135" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>彩色琺瑯素圈手鐲</h3>
+<p class="desc">彩色琺瑯配素圈鐲身，18K金色光澤亮眼有活力，多色可選，疊戴更出彩。下單時私訊告訴我們要哪一色。</p>
+<div class="specs"><span>亮眼有活力</span><span>18K金色光澤</span><span>保色持久</span><span>多色可選</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A29"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A29 彩色琺瑯素圈手鐲」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="136" alt="A30 回紋鑲鑽手鐲" loading="lazy" />
+<span class="code">款號 A30</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 A30 回紋鑲鑽手鐲小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 A30 回紋鑲鑽手鐲・回紋鑲鑽手鐲"
+data-img-src="136" data-alt="A30 回紋鑲鑽手鐲">
+<img data-img="136" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A30 回紋鑲鑽手鐲・回紋鑲鑽手鐲細節圖2"
+data-img-src="137" data-alt="A30 回紋鑲鑽手鐲細節圖2">
+<img data-img="137" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A30 回紋鑲鑽手鐲・回紋鑲鑽手鐲細節圖3"
+data-img-src="138" data-alt="A30 回紋鑲鑽手鐲細節圖3">
+<img data-img="138" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 A30 回紋鑲鑽手鐲・回紋鑲鑽手鐲細節圖4"
+data-img-src="139" data-alt="A30 回紋鑲鑽手鐲細節圖4">
+<img data-img="139" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>回紋鑲鑽手鐲</h3>
+<p class="desc">回紋鐲身鑲上小鑽，18K金色光澤沉穩閃亮，戴起來大方有氣質，日常、聚會都合適。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>沉穩閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="A30"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 A30 回紋鑲鑽手鐲」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+
+<section id="necklaces">
+<div class="sec-head">
+<div class="kicker">項 鍊 區</div>
+<h2>項鍊</h2>
+<p>原創獨家選款，小眾獨特品味，襯托頸部線條、戴出體面感。18K金色鍍層、保色持久，看到喜歡的先加入購物袋，繼續慢慢看，挑完再一起訂購。</p>
+</div>
+<div class="grid">
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="140" alt="B01 珍珠熔岩吊墜項鏈" loading="lazy" />
+<span class="code">款號 B01</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B01 珍珠熔岩吊墜項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B01 珍珠熔岩吊墜項鏈"
+data-img-src="140" data-alt="B01 珍珠熔岩吊墜項鏈">
+<img data-img="140" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B01 珍珠熔岩吊墜項鏈・細節圖2"
+data-img-src="141" data-alt="B01 珍珠熔岩吊墜項鏈細節圖2">
+<img data-img="141" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B01 珍珠熔岩吊墜項鏈・細節圖3"
+data-img-src="142" data-alt="B01 珍珠熔岩吊墜項鏈細節圖3">
+<img data-img="142" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B01 珍珠熔岩吊墜項鏈・細節圖4"
+data-img-src="143" data-alt="B01 珍珠熔岩吊墜項鏈細節圖4">
+<img data-img="143" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B01 珍珠熔岩吊墜項鏈・細節圖5"
+data-img-src="144" data-alt="B01 珍珠熔岩吊墜項鏈細節圖5">
+<img data-img="144" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>珍珠熔岩吊墜項鏈</h3>
+<p class="desc">熔岩感邊框包著溫潤珍珠，18K金色光澤沉穩大方，襯得頸部線條更秀氣，日常、聚會、送禮都體面。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>溫潤氣質</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B01"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B01 珍珠熔岩吊墜項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="145" alt="B02 雙環扣吊墜項鏈" loading="lazy" />
+<span class="code">款號 B02</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B02 雙環扣吊墜項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B02 雙環扣吊墜項鏈"
+data-img-src="145" data-alt="B02 雙環扣吊墜項鏈">
+<img data-img="145" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B02 雙環扣吊墜項鏈・細節圖2"
+data-img-src="146" data-alt="B02 雙環扣吊墜項鏈細節圖2">
+<img data-img="146" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B02 雙環扣吊墜項鏈・細節圖3"
+data-img-src="147" data-alt="B02 雙環扣吊墜項鏈細節圖3">
+<img data-img="147" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B02 雙環扣吊墜項鏈・細節圖4"
+data-img-src="148" data-alt="B02 雙環扣吊墜項鏈細節圖4">
+<img data-img="148" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B02 雙環扣吊墜項鏈・細節圖5"
+data-img-src="149" data-alt="B02 雙環扣吊墜項鏈細節圖5">
+<img data-img="149" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>雙環扣吊墜項鏈</h3>
+<p class="desc">雙環相扣的簡約吊墜，18K金色光澤低調有質感，配襯衫、洋裝都好看，通勤、日常都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>簡約大方</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B02"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B02 雙環扣吊墜項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="150" alt="B03 橢圓寶石吊墜項鏈" loading="lazy" />
+<span class="code">款號 B03</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B03 橢圓寶石吊墜項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B03 橢圓寶石吊墜項鏈"
+data-img-src="150" data-alt="B03 橢圓寶石吊墜項鏈">
+<img data-img="150" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B03 橢圓寶石吊墜項鏈・細節圖2"
+data-img-src="151" data-alt="B03 橢圓寶石吊墜項鏈細節圖2">
+<img data-img="151" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B03 橢圓寶石吊墜項鏈・細節圖3"
+data-img-src="152" data-alt="B03 橢圓寶石吊墜項鏈細節圖3">
+<img data-img="152" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B03 橢圓寶石吊墜項鏈・細節圖4"
+data-img-src="153" data-alt="B03 橢圓寶石吊墜項鏈細節圖4">
+<img data-img="153" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B03 橢圓寶石吊墜項鏈・細節圖5"
+data-img-src="154" data-alt="B03 橢圓寶石吊墜項鏈細節圖5">
+<img data-img="154" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>橢圓寶石吊墜項鏈</h3>
+<p class="desc">橢圓寶石吊墜沉穩大方，18K金色光澤襯出貴氣感，戴起來很有存在感，聚會、送禮都體面。圖中顏色與鏈色不同，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>沉穩貴氣</span><span>18K金色光澤／多色</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B03"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B03 橢圓寶石吊墜項鏈」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="155" alt="B04 貓眼石吊墜項鏈" loading="lazy" />
+<span class="code">款號 B04</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B04 貓眼石吊墜項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B04 貓眼石吊墜項鏈"
+data-img-src="155" data-alt="B04 貓眼石吊墜項鏈">
+<img data-img="155" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B04 貓眼石吊墜項鏈・細節圖2"
+data-img-src="156" data-alt="B04 貓眼石吊墜項鏈細節圖2">
+<img data-img="156" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B04 貓眼石吊墜項鏈・細節圖3"
+data-img-src="157" data-alt="B04 貓眼石吊墜項鏈細節圖3">
+<img data-img="157" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B04 貓眼石吊墜項鏈・細節圖4"
+data-img-src="158" data-alt="B04 貓眼石吊墜項鏈細節圖4">
+<img data-img="158" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B04 貓眼石吊墜項鏈・細節圖5"
+data-img-src="159" data-alt="B04 貓眼石吊墜項鏈細節圖5">
+<img data-img="159" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>貓眼石吊墜項鏈</h3>
+<p class="desc">橢圓貓眼石吊墜溫潤透亮，18K金色光澤秀氣大方，襯得氣色更好，日常、聚會都合適。圖中顏色不同，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>溫潤透亮</span><span>18K金色光澤／多色</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B04"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B04 貓眼石吊墜項鏈」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="160" alt="B05 彩珠多層項鏈" loading="lazy" />
+<span class="code">款號 B05</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B05 彩珠多層項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B05 彩珠多層項鏈"
+data-img-src="160" data-alt="B05 彩珠多層項鏈">
+<img data-img="160" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B05 彩珠多層項鏈・細節圖2"
+data-img-src="161" data-alt="B05 彩珠多層項鏈細節圖2">
+<img data-img="161" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B05 彩珠多層項鏈・細節圖3"
+data-img-src="162" data-alt="B05 彩珠多層項鏈細節圖3">
+<img data-img="162" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B05 彩珠多層項鏈・細節圖4"
+data-img-src="163" data-alt="B05 彩珠多層項鏈細節圖4">
+<img data-img="163" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B05 彩珠多層項鏈・細節圖5"
+data-img-src="164" data-alt="B05 彩珠多層項鏈細節圖5">
+<img data-img="164" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>彩珠多層項鏈</h3>
+<p class="desc">彩色小珠多層疊戴，一條就戴出層次感，18K金色光澤亮眼又不浮誇，日常、聚會都合適。圖中為同系列不同配色，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>多層有層次</span><span>18K金色光澤／多色</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B05"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B05 彩珠多層項鏈」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="165" alt="B06 單鑽吊墜項鏈" loading="lazy" />
+<span class="code">款號 B06</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B06 單鑽吊墜項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B06 單鑽吊墜項鏈"
+data-img-src="165" data-alt="B06 單鑽吊墜項鏈">
+<img data-img="165" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B06 單鑽吊墜項鏈・細節圖2"
+data-img-src="166" data-alt="B06 單鑽吊墜項鏈細節圖2">
+<img data-img="166" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B06 單鑽吊墜項鏈・細節圖3"
+data-img-src="167" data-alt="B06 單鑽吊墜項鏈細節圖3">
+<img data-img="167" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B06 單鑽吊墜項鏈・細節圖4"
+data-img-src="168" data-alt="B06 單鑽吊墜項鏈細節圖4">
+<img data-img="168" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>單鑽吊墜項鏈</h3>
+<p class="desc">單顆鋯石吊墜簡約閃亮，18K金色光澤秀氣大方，襯得頸部線條更纖細，日常、聚會、送禮都體面。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>簡約閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B06"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B06 單鑽吊墜項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="169" alt="B07 方牌貝母項鏈" loading="lazy" />
+<span class="code">款號 B07</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B07 方牌貝母項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B07 方牌貝母項鏈"
+data-img-src="169" data-alt="B07 方牌貝母項鏈">
+<img data-img="169" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B07 方牌貝母項鏈・細節圖2"
+data-img-src="170" data-alt="B07 方牌貝母項鏈細節圖2">
+<img data-img="170" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B07 方牌貝母項鏈・細節圖3"
+data-img-src="171" data-alt="B07 方牌貝母項鏈細節圖3">
+<img data-img="171" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B07 方牌貝母項鏈・細節圖4"
+data-img-src="172" data-alt="B07 方牌貝母項鏈細節圖4">
+<img data-img="172" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B07 方牌貝母項鏈・細節圖5"
+data-img-src="173" data-alt="B07 方牌貝母項鏈細節圖5">
+<img data-img="173" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>方牌貝母項鏈</h3>
+<p class="desc">方形貝母吊墜溫潤有光澤，18K金色光澤簡約貴氣，配襯衫、洋裝都好看，通勤、日常都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>溫潤貴氣</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B07"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B07 方牌貝母項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="174" alt="B08 雙層愛心項鏈" loading="lazy" />
+<span class="code">款號 B08</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B08 雙層愛心項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B08 雙層愛心項鏈"
+data-img-src="174" data-alt="B08 雙層愛心項鏈">
+<img data-img="174" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B08 雙層愛心項鏈・細節圖2"
+data-img-src="175" data-alt="B08 雙層愛心項鏈細節圖2">
+<img data-img="175" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B08 雙層愛心項鏈・細節圖3"
+data-img-src="176" data-alt="B08 雙層愛心項鏈細節圖3">
+<img data-img="176" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B08 雙層愛心項鏈・細節圖4"
+data-img-src="177" data-alt="B08 雙層愛心項鏈細節圖4">
+<img data-img="177" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>雙層愛心項鏈</h3>
+<p class="desc">雙層鏈條一條戴出疊戴層次，18K金色光澤秀氣閃亮，配洋裝、襯衫都好看，日常、聚會都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>雙層有層次</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B08"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B08 雙層愛心項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="178" alt="B09 方塊鋯石項鏈" loading="lazy" />
+<span class="code">款號 B09</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B09 方塊鋯石項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B09 方塊鋯石項鏈"
+data-img-src="178" data-alt="B09 方塊鋯石項鏈">
+<img data-img="178" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B09 方塊鋯石項鏈・細節圖2"
+data-img-src="179" data-alt="B09 方塊鋯石項鏈細節圖2">
+<img data-img="179" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B09 方塊鋯石項鏈・細節圖3"
+data-img-src="180" data-alt="B09 方塊鋯石項鏈細節圖3">
+<img data-img="180" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B09 方塊鋯石項鏈・細節圖4"
+data-img-src="181" data-alt="B09 方塊鋯石項鏈細節圖4">
+<img data-img="181" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B09 方塊鋯石項鏈・細節圖5"
+data-img-src="182" data-alt="B09 方塊鋯石項鏈細節圖5">
+<img data-img="182" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>方塊鋯石項鏈</h3>
+<p class="desc">方塊鋯石吊墜閃耀動人，項鍊40+5cm延長鏈，吊墜可取下單獨佩戴，一款多種戴法，18K金色光澤簡約貴氣。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>閃耀動人</span><span>18K金色光澤</span><span>保色持久</span><span>40+5cm延長鏈</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B09"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B09 方塊鋯石項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="183" alt="B10 蜜蜂吊墜項鏈" loading="lazy" />
+<span class="code">款號 B10</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B10 蜜蜂吊墜項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B10 蜜蜂吊墜項鏈"
+data-img-src="183" data-alt="B10 蜜蜂吊墜項鏈">
+<img data-img="183" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B10 蜜蜂吊墜項鏈・細節圖2"
+data-img-src="184" data-alt="B10 蜜蜂吊墜項鏈細節圖2">
+<img data-img="184" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B10 蜜蜂吊墜項鏈・細節圖3"
+data-img-src="185" data-alt="B10 蜜蜂吊墜項鏈細節圖3">
+<img data-img="185" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B10 蜜蜂吊墜項鏈・細節圖4"
+data-img-src="186" data-alt="B10 蜜蜂吊墜項鏈細節圖4">
+<img data-img="186" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B10 蜜蜂吊墜項鏈・細節圖5"
+data-img-src="187" data-alt="B10 蜜蜂吊墜項鏈細節圖5">
+<img data-img="187" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>蜜蜂吊墜項鏈</h3>
+<p class="desc">蜜蜂吊墜鑲滿小鑽，精緻又有記憶點，18K金色光澤亮眼大方，戴出去不容易撞款。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>精緻亮眼</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B10"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B10 蜜蜂吊墜項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="188" alt="B11 四葉草珍珠項鏈" loading="lazy" />
+<span class="code">款號 B11</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B11 四葉草珍珠項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B11 四葉草珍珠項鏈"
+data-img-src="188" data-alt="B11 四葉草珍珠項鏈">
+<img data-img="188" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B11 四葉草珍珠項鏈・細節圖2"
+data-img-src="189" data-alt="B11 四葉草珍珠項鏈細節圖2">
+<img data-img="189" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B11 四葉草珍珠項鏈・細節圖3"
+data-img-src="190" data-alt="B11 四葉草珍珠項鏈細節圖3">
+<img data-img="190" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B11 四葉草珍珠項鏈・細節圖4"
+data-img-src="191" data-alt="B11 四葉草珍珠項鏈細節圖4">
+<img data-img="191" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B11 四葉草珍珠項鏈・細節圖5"
+data-img-src="192" data-alt="B11 四葉草珍珠項鏈細節圖5">
+<img data-img="192" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>四葉草珍珠項鏈</h3>
+<p class="desc">四葉草搭配小珍珠，溫柔秀氣，18K金色光澤襯出氣質，日常、聚會、送禮都合適。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>溫柔秀氣</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B11"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B11 四葉草珍珠項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="193" alt="B12 彩色花朵項鏈" loading="lazy" />
+<span class="code">款號 B12</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B12 彩色花朵項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B12 彩色花朵項鏈"
+data-img-src="193" data-alt="B12 彩色花朵項鏈">
+<img data-img="193" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B12 彩色花朵項鏈・細節圖2"
+data-img-src="194" data-alt="B12 彩色花朵項鏈細節圖2">
+<img data-img="194" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B12 彩色花朵項鏈・細節圖3"
+data-img-src="195" data-alt="B12 彩色花朵項鏈細節圖3">
+<img data-img="195" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B12 彩色花朵項鏈・細節圖4"
+data-img-src="196" data-alt="B12 彩色花朵項鏈細節圖4">
+<img data-img="196" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B12 彩色花朵項鏈・細節圖5"
+data-img-src="197" data-alt="B12 彩色花朵項鏈細節圖5">
+<img data-img="197" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>彩色花朵項鏈</h3>
+<p class="desc">彩色花朵吊墜活潑亮眼，18K金色光澤精緻大方，戴出好氣色，日常、聚會都合適。圖中為同系列不同款式與配色，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>活潑亮眼</span><span>18K金色光澤／多色</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B12"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B12 彩色花朵項鏈」NT$1,980（款式與顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="198" alt="B13 彩色花朵手鐲項鏈組" loading="lazy" />
+<span class="code">款號 B13</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B13 彩色花朵手鐲項鏈組小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B13 彩色花朵手鐲項鏈組"
+data-img-src="198" data-alt="B13 彩色花朵手鐲項鏈組">
+<img data-img="198" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B13 彩色花朵手鐲項鏈組・細節圖2"
+data-img-src="199" data-alt="B13 彩色花朵手鐲項鏈組細節圖2">
+<img data-img="199" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B13 彩色花朵手鐲項鏈組・細節圖3"
+data-img-src="200" data-alt="B13 彩色花朵手鐲項鏈組細節圖3">
+<img data-img="200" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B13 彩色花朵手鐲項鏈組・細節圖4"
+data-img-src="201" data-alt="B13 彩色花朵手鐲項鏈組細節圖4">
+<img data-img="201" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B13 彩色花朵手鐲項鏈組・細節圖5"
+data-img-src="202" data-alt="B13 彩色花朵手鐲項鏈組細節圖5">
+<img data-img="202" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>彩色花朵手鐲項鏈組</h3>
+<p class="desc">彩色花朵手鐲與項鏈成組搭配，一套戴出完整造型，18K金色光澤精緻大方，聚會、送禮都體面。圖中款式與配色不同，喜歡哪一組，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>成組搭配</span><span>18K金色光澤／多色</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B13"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B13 彩色花朵手鐲項鏈組」NT$1,980（款式與顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="203" alt="B14 方形寶石吊墜項鏈" loading="lazy" />
+<span class="code">款號 B14</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B14 方形寶石吊墜項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B14 方形寶石吊墜項鏈"
+data-img-src="203" data-alt="B14 方形寶石吊墜項鏈">
+<img data-img="203" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B14 方形寶石吊墜項鏈・細節圖2"
+data-img-src="204" data-alt="B14 方形寶石吊墜項鏈細節圖2">
+<img data-img="204" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B14 方形寶石吊墜項鏈・細節圖3"
+data-img-src="205" data-alt="B14 方形寶石吊墜項鏈細節圖3">
+<img data-img="205" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B14 方形寶石吊墜項鏈・細節圖4"
+data-img-src="206" data-alt="B14 方形寶石吊墜項鏈細節圖4">
+<img data-img="206" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B14 方形寶石吊墜項鏈・細節圖5"
+data-img-src="207" data-alt="B14 方形寶石吊墜項鏈細節圖5">
+<img data-img="207" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>方形寶石吊墜項鏈</h3>
+<p class="desc">方形寶石吊墜沉穩大方，18K金色光澤貴氣有份量，戴起來很有氣場，聚會、送禮都體面。圖中顏色不同，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>沉穩貴氣</span><span>18K金色光澤／多色</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B14"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B14 方形寶石吊墜項鏈」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="208" alt="B15 愛心貝母項鏈" loading="lazy" />
+<span class="code">款號 B15</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B15 愛心貝母項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B15 愛心貝母項鏈"
+data-img-src="208" data-alt="B15 愛心貝母項鏈">
+<img data-img="208" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B15 愛心貝母項鏈・細節圖2"
+data-img-src="209" data-alt="B15 愛心貝母項鏈細節圖2">
+<img data-img="209" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B15 愛心貝母項鏈・細節圖3"
+data-img-src="210" data-alt="B15 愛心貝母項鏈細節圖3">
+<img data-img="210" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B15 愛心貝母項鏈・細節圖4"
+data-img-src="211" data-alt="B15 愛心貝母項鏈細節圖4">
+<img data-img="211" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B15 愛心貝母項鏈・細節圖5"
+data-img-src="212" data-alt="B15 愛心貝母項鏈細節圖5">
+<img data-img="212" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>愛心貝母項鏈</h3>
+<p class="desc">愛心貝母吊墜溫柔秀氣，18K金色光澤襯出女人味，日常、聚會、送禮都合適。圖中為同系列不同款式，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>溫柔秀氣</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B15"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B15 愛心貝母項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="213" alt="B16 無限符號鑲鑽項鏈" loading="lazy" />
+<span class="code">款號 B16</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B16 無限符號鑲鑽項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B16 無限符號鑲鑽項鏈"
+data-img-src="213" data-alt="B16 無限符號鑲鑽項鏈">
+<img data-img="213" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B16 無限符號鑲鑽項鏈・細節圖2"
+data-img-src="214" data-alt="B16 無限符號鑲鑽項鏈細節圖2">
+<img data-img="214" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B16 無限符號鑲鑽項鏈・細節圖3"
+data-img-src="215" data-alt="B16 無限符號鑲鑽項鏈細節圖3">
+<img data-img="215" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B16 無限符號鑲鑽項鏈・細節圖4"
+data-img-src="216" data-alt="B16 無限符號鑲鑽項鏈細節圖4">
+<img data-img="216" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>無限符號鑲鑽項鏈</h3>
+<p class="desc">無限符號鑲鑽吊墜簡約閃亮，寓意美好，18K金色光澤秀氣大方，日常、送禮都體面。金色、銀色兩色可選，下單時私訊告訴我們要哪一色。</p>
+<div class="specs"><span>簡約閃亮</span><span>18K金色光澤／銀色</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B16"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B16 無限符號鑲鑽項鏈」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="217" alt="B17 星星多層項鏈" loading="lazy" />
+<span class="code">款號 B17</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B17 星星多層項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B17 星星多層項鏈"
+data-img-src="217" data-alt="B17 星星多層項鏈">
+<img data-img="217" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B17 星星多層項鏈・細節圖2"
+data-img-src="218" data-alt="B17 星星多層項鏈細節圖2">
+<img data-img="218" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B17 星星多層項鏈・細節圖3"
+data-img-src="219" data-alt="B17 星星多層項鏈細節圖3">
+<img data-img="219" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B17 星星多層項鏈・細節圖4"
+data-img-src="220" data-alt="B17 星星多層項鏈細節圖4">
+<img data-img="220" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B17 星星多層項鏈・細節圖5"
+data-img-src="221" data-alt="B17 星星多層項鏈細節圖5">
+<img data-img="221" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>星星多層項鏈</h3>
+<p class="desc">星星吊墜多層疊戴，一條戴出層次感，18K金色光澤閃亮秀氣，襯得頸部線條更立體，日常、聚會都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>多層有層次</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B17"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B17 星星多層項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="222" alt="B18 方鑽細鏈項鏈" loading="lazy" />
+<span class="code">款號 B18</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B18 方鑽細鏈項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B18 方鑽細鏈項鏈"
+data-img-src="222" data-alt="B18 方鑽細鏈項鏈">
+<img data-img="222" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B18 方鑽細鏈項鏈・細節圖2"
+data-img-src="223" data-alt="B18 方鑽細鏈項鏈細節圖2">
+<img data-img="223" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B18 方鑽細鏈項鏈・細節圖3"
+data-img-src="224" data-alt="B18 方鑽細鏈項鏈細節圖3">
+<img data-img="224" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>方鑽細鏈項鏈</h3>
+<p class="desc">方形鋯石吊墜配細鏈，18K金色光澤簡約貴氣，閃耀又不浮誇，通勤、日常、聚會都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>簡約閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B18"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B18 方鑽細鏈項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="225" alt="B19 水滴貓眼石項鏈" loading="lazy" />
+<span class="code">款號 B19</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B19 水滴貓眼石項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B19 水滴貓眼石項鏈"
+data-img-src="225" data-alt="B19 水滴貓眼石項鏈">
+<img data-img="225" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B19 水滴貓眼石項鏈・細節圖2"
+data-img-src="226" data-alt="B19 水滴貓眼石項鏈細節圖2">
+<img data-img="226" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B19 水滴貓眼石項鏈・細節圖3"
+data-img-src="227" data-alt="B19 水滴貓眼石項鏈細節圖3">
+<img data-img="227" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B19 水滴貓眼石項鏈・細節圖4"
+data-img-src="228" data-alt="B19 水滴貓眼石項鏈細節圖4">
+<img data-img="228" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B19 水滴貓眼石項鏈・細節圖5"
+data-img-src="229" data-alt="B19 水滴貓眼石項鏈細節圖5">
+<img data-img="229" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>水滴貓眼石項鏈</h3>
+<p class="desc">水滴形貓眼石吊墜溫潤透亮，18K金色光澤秀氣大方，襯得氣色更好，日常、聚會、送禮都體面。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>溫潤透亮</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B19"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B19 水滴貓眼石項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="230" alt="B20 豆豆吊墜項鏈" loading="lazy" />
+<span class="code">款號 B20</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B20 豆豆吊墜項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B20 豆豆吊墜項鏈"
+data-img-src="230" data-alt="B20 豆豆吊墜項鏈">
+<img data-img="230" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B20 豆豆吊墜項鏈・細節圖2"
+data-img-src="231" data-alt="B20 豆豆吊墜項鏈細節圖2">
+<img data-img="231" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B20 豆豆吊墜項鏈・細節圖3"
+data-img-src="232" data-alt="B20 豆豆吊墜項鏈細節圖3">
+<img data-img="232" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B20 豆豆吊墜項鏈・細節圖4"
+data-img-src="233" data-alt="B20 豆豆吊墜項鏈細節圖4">
+<img data-img="233" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>豆豆吊墜項鏈</h3>
+<p class="desc">圓潤豆豆吊墜簡約大方，18K金色光澤低調有質感，配襯衫、洋裝都好看，日常、通勤都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>簡約大方</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B20"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B20 豆豆吊墜項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="234" alt="B21 愛心珍珠項鏈" loading="lazy" />
+<span class="code">款號 B21</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B21 愛心珍珠項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B21 愛心珍珠項鏈"
+data-img-src="234" data-alt="B21 愛心珍珠項鏈">
+<img data-img="234" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B21 愛心珍珠項鏈・細節圖2"
+data-img-src="235" data-alt="B21 愛心珍珠項鏈細節圖2">
+<img data-img="235" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B21 愛心珍珠項鏈・細節圖3"
+data-img-src="236" data-alt="B21 愛心珍珠項鏈細節圖3">
+<img data-img="236" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B21 愛心珍珠項鏈・細節圖4"
+data-img-src="237" data-alt="B21 愛心珍珠項鏈細節圖4">
+<img data-img="237" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>愛心珍珠項鏈</h3>
+<p class="desc">愛心吊墜搭配溫潤珍珠，溫柔秀氣，18K金色光澤襯出女人味，日常、聚會、送禮都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>溫柔秀氣</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B21"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B21 愛心珍珠項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="238" alt="B22 蝴蝶吊墜項鏈" loading="lazy" />
+<span class="code">款號 B22</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B22 蝴蝶吊墜項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B22 蝴蝶吊墜項鏈"
+data-img-src="238" data-alt="B22 蝴蝶吊墜項鏈">
+<img data-img="238" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B22 蝴蝶吊墜項鏈・細節圖2"
+data-img-src="239" data-alt="B22 蝴蝶吊墜項鏈細節圖2">
+<img data-img="239" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B22 蝴蝶吊墜項鏈・細節圖3"
+data-img-src="240" data-alt="B22 蝴蝶吊墜項鏈細節圖3">
+<img data-img="240" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B22 蝴蝶吊墜項鏈・細節圖4"
+data-img-src="241" data-alt="B22 蝴蝶吊墜項鏈細節圖4">
+<img data-img="241" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B22 蝴蝶吊墜項鏈・細節圖5"
+data-img-src="242" data-alt="B22 蝴蝶吊墜項鏈細節圖5">
+<img data-img="242" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>蝴蝶吊墜項鏈</h3>
+<p class="desc">蝴蝶吊墜精緻靈動，18K金色光澤閃亮秀氣，戴出輕盈氣質，日常、聚會都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>精緻靈動</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B22"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B22 蝴蝶吊墜項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="243" alt="B23 鑲鑽微笑項鏈" loading="lazy" />
+<span class="code">款號 B23</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B23 鑲鑽微笑項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B23 鑲鑽微笑項鏈"
+data-img-src="243" data-alt="B23 鑲鑽微笑項鏈">
+<img data-img="243" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B23 鑲鑽微笑項鏈・細節圖2"
+data-img-src="244" data-alt="B23 鑲鑽微笑項鏈細節圖2">
+<img data-img="244" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B23 鑲鑽微笑項鏈・細節圖3"
+data-img-src="245" data-alt="B23 鑲鑽微笑項鏈細節圖3">
+<img data-img="245" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>鑲鑽微笑項鏈</h3>
+<p class="desc">微笑曲線鑲滿小鑽，18K金色光澤簡約閃亮，襯得頸部線條更纖細，日常、聚會、送禮都體面。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>簡約閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B23"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B23 鑲鑽微笑項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="246" alt="B24 珍珠吊墜項鏈" loading="lazy" />
+<span class="code">款號 B24</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B24 珍珠吊墜項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B24 珍珠吊墜項鏈"
+data-img-src="246" data-alt="B24 珍珠吊墜項鏈">
+<img data-img="246" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B24 珍珠吊墜項鏈・細節圖2"
+data-img-src="247" data-alt="B24 珍珠吊墜項鏈細節圖2">
+<img data-img="247" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B24 珍珠吊墜項鏈・細節圖3"
+data-img-src="248" data-alt="B24 珍珠吊墜項鏈細節圖3">
+<img data-img="248" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B24 珍珠吊墜項鏈・細節圖4"
+data-img-src="249" data-alt="B24 珍珠吊墜項鏈細節圖4">
+<img data-img="249" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B24 珍珠吊墜項鏈・細節圖5"
+data-img-src="250" data-alt="B24 珍珠吊墜項鏈細節圖5">
+<img data-img="250" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>珍珠吊墜項鏈</h3>
+<p class="desc">溫潤珍珠吊墜沉穩大方，18K金色光澤襯出氣質，日常、聚會、送禮都體面。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>溫潤氣質</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B24"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B24 珍珠吊墜項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="251" alt="B25 四葉草鏤空項鏈" loading="lazy" />
+<span class="code">款號 B25</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B25 四葉草鏤空項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B25 四葉草鏤空項鏈"
+data-img-src="251" data-alt="B25 四葉草鏤空項鏈">
+<img data-img="251" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B25 四葉草鏤空項鏈・細節圖2"
+data-img-src="252" data-alt="B25 四葉草鏤空項鏈細節圖2">
+<img data-img="252" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B25 四葉草鏤空項鏈・細節圖3"
+data-img-src="253" data-alt="B25 四葉草鏤空項鏈細節圖3">
+<img data-img="253" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B25 四葉草鏤空項鏈・細節圖4"
+data-img-src="254" data-alt="B25 四葉草鏤空項鏈細節圖4">
+<img data-img="254" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B25 四葉草鏤空項鏈・細節圖5"
+data-img-src="255" data-alt="B25 四葉草鏤空項鏈細節圖5">
+<img data-img="255" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>四葉草鏤空項鏈</h3>
+<p class="desc">四葉草鏤空吊墜精緻秀氣，18K金色光澤簡約大方，寓意美好，日常、送禮都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>精緻秀氣</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B25"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B25 四葉草鏤空項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="256" alt="B26 彩珠細鏈項鏈" loading="lazy" />
+<span class="code">款號 B26</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B26 彩珠細鏈項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B26 彩珠細鏈項鏈"
+data-img-src="256" data-alt="B26 彩珠細鏈項鏈">
+<img data-img="256" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B26 彩珠細鏈項鏈・細節圖2"
+data-img-src="257" data-alt="B26 彩珠細鏈項鏈細節圖2">
+<img data-img="257" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B26 彩珠細鏈項鏈・細節圖3"
+data-img-src="258" data-alt="B26 彩珠細鏈項鏈細節圖3">
+<img data-img="258" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B26 彩珠細鏈項鏈・細節圖4"
+data-img-src="259" data-alt="B26 彩珠細鏈項鏈細節圖4">
+<img data-img="259" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>彩珠細鏈項鏈</h3>
+<p class="desc">彩色小珠點綴細鏈，活潑亮眼，18K金色光澤精緻大方，戴出好氣色，日常、聚會都合適。圖中配色不同，喜歡哪一款，私訊截圖告訴我們幫你確認。</p>
+<div class="specs"><span>活潑亮眼</span><span>18K金色光澤／多色</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B26"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B26 彩珠細鏈項鏈」NT$1,980（顏色請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="260" alt="B27 愛心多層項鏈" loading="lazy" />
+<span class="code">款號 B27</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B27 愛心多層項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B27 愛心多層項鏈"
+data-img-src="260" data-alt="B27 愛心多層項鏈">
+<img data-img="260" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B27 愛心多層項鏈・細節圖2"
+data-img-src="261" data-alt="B27 愛心多層項鏈細節圖2">
+<img data-img="261" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B27 愛心多層項鏈・細節圖3"
+data-img-src="262" data-alt="B27 愛心多層項鏈細節圖3">
+<img data-img="262" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B27 愛心多層項鏈・細節圖4"
+data-img-src="263" data-alt="B27 愛心多層項鏈細節圖4">
+<img data-img="263" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>愛心多層項鏈</h3>
+<p class="desc">愛心吊墜多層疊戴，一條戴出層次感，18K金色光澤溫柔秀氣，日常、聚會都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>多層有層次</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B27"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B27 愛心多層項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="264" alt="B28 雙層鎖骨項鏈" loading="lazy" />
+<span class="code">款號 B28</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B28 雙層鎖骨項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B28 雙層鎖骨項鏈"
+data-img-src="264" data-alt="B28 雙層鎖骨項鏈">
+<img data-img="264" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B28 雙層鎖骨項鏈・細節圖2"
+data-img-src="265" data-alt="B28 雙層鎖骨項鏈細節圖2">
+<img data-img="265" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B28 雙層鎖骨項鏈・細節圖3"
+data-img-src="266" data-alt="B28 雙層鎖骨項鏈細節圖3">
+<img data-img="266" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>雙層鎖骨項鏈</h3>
+<p class="desc">雙層鎖骨鏈一條戴出疊戴層次，18K金色光澤秀氣閃亮，襯托頸部線條，日常、聚會都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>雙層有層次</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B28"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B28 雙層鎖骨項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="267" alt="B29 花朵鋯石項鏈" loading="lazy" />
+<span class="code">款號 B29</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B29 花朵鋯石項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B29 花朵鋯石項鏈"
+data-img-src="267" data-alt="B29 花朵鋯石項鏈">
+<img data-img="267" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B29 花朵鋯石項鏈・細節圖2"
+data-img-src="268" data-alt="B29 花朵鋯石項鏈細節圖2">
+<img data-img="268" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B29 花朵鋯石項鏈・細節圖3"
+data-img-src="269" data-alt="B29 花朵鋯石項鏈細節圖3">
+<img data-img="269" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B29 花朵鋯石項鏈・細節圖4"
+data-img-src="270" data-alt="B29 花朵鋯石項鏈細節圖4">
+<img data-img="270" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B29 花朵鋯石項鏈・細節圖5"
+data-img-src="271" data-alt="B29 花朵鋯石項鏈細節圖5">
+<img data-img="271" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>花朵鋯石項鏈</h3>
+<p class="desc">花朵鋯石吊墜閃亮精緻，18K金色光澤溫柔大方，戴出好氣色，日常、聚會、送禮都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>精緻閃亮</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B29"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B29 花朵鋯石項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="ph">
+<img class="card-main" data-img="272" alt="B30 花朵流蘇項鏈" loading="lazy" />
+<span class="code">款號 B30</span>
+</div>
+<div class="thumbs" role="group" aria-label="款號 B30 花朵流蘇項鏈小圖，點選切換大圖">
+<button type="button" class="active" aria-pressed="true" aria-label="看大圖：款號 B30 花朵流蘇項鏈"
+data-img-src="272" data-alt="B30 花朵流蘇項鏈">
+<img data-img="272" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B30 花朵流蘇項鏈・細節圖2"
+data-img-src="273" data-alt="B30 花朵流蘇項鏈細節圖2">
+<img data-img="273" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B30 花朵流蘇項鏈・細節圖3"
+data-img-src="274" data-alt="B30 花朵流蘇項鏈細節圖3">
+<img data-img="274" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B30 花朵流蘇項鏈・細節圖4"
+data-img-src="275" data-alt="B30 花朵流蘇項鏈細節圖4">
+<img data-img="275" alt="" loading="lazy" />
+</button>
+<button type="button" aria-pressed="false" aria-label="看大圖：款號 B30 花朵流蘇項鏈・細節圖5"
+data-img-src="276" data-alt="B30 花朵流蘇項鏈細節圖5">
+<img data-img="276" alt="" loading="lazy" />
+</button>
+</div>
+<div class="body">
+<h3>花朵流蘇項鏈</h3>
+<p class="desc">花朵吊墜垂下細緻流蘇，靈動秀氣，18K金色光澤閃亮大方，聚會、日常都合適。款式細節私訊我們幫你確認。</p>
+<div class="specs"><span>靈動秀氣</span><span>18K金色光澤</span><span>保色持久</span><span>日常百搭</span><span>禮盒包裝</span></div>
+<div class="foot">
+<div class="price"><span class="amt">NT$1,980</span><span class="note">免運費・貨到付款</span></div>
+<button class="btn btn-add" type="button" data-add="B30"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>加入購物袋</span></button>
+<button class="btn btn-direct" type="button" data-order-info="1" data-order="我想訂購「款號 B30 花朵流蘇項鏈」NT$1,980（款式請幫我確認），請幫我確認（全場任選：2件85折・3件8折，私訊領優惠）。">只買這款，直接私訊</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+
+
+
+<section id="craft">
+<div class="craft">
+<div class="sec-head">
+<div class="kicker">工 藝 說 明</div>
+<h2>為什麼顏色這麼持久？</h2>
+<p>很多客人下單前最擔心褪色，這正是我們最重視的地方。我們堅持高品質工藝——用真空電鍍 PVD 工藝，<b>18K金色鍍層厚度穩固</b>、附著牢固，所以鍍色持久、保色持久，<b>正常佩戴不需要擔心褪色問題</b>，光澤也細膩有質感。</p>
+</div>
+<div class="craft-grid">
+<div class="craft-card">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>
+<h3>真空電鍍 <span class="en">PVD 工藝</span></h3>
+<p>在<b>真空環境</b>裡把18K金色鍍層一層層穩固附著，沒有空氣和雜質干擾，鍍層更<b>均勻、牢固</b>，附著力強、不易剝落。</p>
+</div>
+<div class="craft-card">
+<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+<h3>鍍層穩固・保色持久</h3>
+<p><b>18K金色鍍層厚度穩固</b>，PVD 鍍層密度高、附著力強，日常碰水、流汗都不容易氧化變暗，<b>正常佩戴不需要擔心褪色問題</b>。</p>
+</div>
+<div class="craft-card">
+<svg viewBox="0 0 24 24"><path d="M5 19c6 0 14-8 14-14-6 0-14 8-14 14z"/><path d="M5 19c2-5 6-9 10-11"/></svg>
+<h3>日常配戴・好照顧</h3>
+<p>高品質工藝做出的<b>18K金色鍍層</b>，保色持久、質感紮實有份量。洗手不用天天摘，日常配戴省心又體面。</p>
+</div>
+</div>
+<div class="thickness">
+<div class="thickness-num" aria-hidden="true">穩固</div>
+<div>
+<div class="who">高 品 質 工 藝</div>
+<h3>18K金色鍍層厚度穩固，保色持久</h3>
+<p>鍍層厚度穩固，保色才持久。<b>正常佩戴不需要擔心褪色問題</b>，日常戴著洗手、碰水、流汗，金色光澤都能維持得更久，戴得久也戴得體面。</p>
+<ul>
+<li><span class="mark">✓</span><span><b>高品質工藝</b>，鍍層紮實、日常配戴省心</span></li>
+<li><span class="mark">✓</span><span><b>真空電鍍 PVD 工藝</b>，鍍層牢固又均勻</span></li>
+<li><span class="mark">✓</span><span><b>鍍色持久、保色持久</b>，正常佩戴不需要擔心褪色</span></li>
+<li><span class="mark">✓</span><span>18K金色光澤<b>細膩溫潤</b>，戴出貴氣感、有質感</span></li>
+</ul>
+</div>
+</div>
+<div class="faq">
+<div class="faq-t">客人常問的，我們先說清楚</div>
+<div class="qa">
+<div class="q"><span class="badge">問</span>會不會褪色？</div>
+<p class="a">我們採用高品質工藝：真空電鍍 PVD，<b>18K金色鍍層厚度穩固，保色持久，正常佩戴不需要擔心褪色問題</b>。日常照顧只要避開香水、海水、溫泉和化學清潔劑，戴完用乾布擦一擦、收進禮盒，顏色能維持得更久。</p>
+</div>
+<div class="qa">
+<div class="q"><span class="badge">問</span>洗手要摘下來嗎？</div>
+<p class="a"><b>洗手、日常碰水不用摘</b>，高品質鍍層保色持久。洗澡、泡溫泉、噴香水時建議先取下，少接觸化學成分，保色效果更好。</p>
+</div>
+<div class="qa">
+<div class="q"><span class="badge">問</span>皮膚敏感能戴嗎？</div>
+<p class="a">這款採高品質工藝、<b>配戴舒適</b>，多數客人都能安心佩戴。如果你的皮膚對金屬特別敏感，建議先短時間試戴，如有不適就先取下休息。</p>
+</div>
+<div class="qa">
+<div class="q"><span class="badge">問</span>這是真金嗎？</div>
+<p class="a">先跟你說清楚：<b>本品不是真金</b>。「18K金色光澤」指的是顏色與光澤像 18K 金一樣溫潤貴氣。好處是不用花大錢、不用擔心弄丟心疼，NT$1,980 就能戴出體面感，日常戴、送禮都合適。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="sec-head">
+<div class="kicker">訂 購 方 式</div>
+<h2>三步驟就完成</h2>
+<p>不用註冊、不用先匯款，慢慢挑就好。</p>
+</div>
+<div class="steps">
+<div class="step">
+<div class="num">1</div>
+<h3>挑款加入購物袋</h3>
+<p>看到襯自己氣質的款，點「加入購物袋」先放著，可以繼續往下慢慢看。</p>
+</div>
+<div class="step">
+<div class="num">2</div>
+<h3>複製訊息私訊我們</h3>
+<p>挑完點「查看購物袋」，填上姓名、電話，選超商取貨（填門市）或黑貓宅配到府（填地址），複製訂購訊息貼到 Messenger。</p>
+</div>
+<div class="step">
+<div class="num">3</div>
+<h3>取貨再付款</h3>
+<p>超商取貨：商品到店後收到簡訊通知，帶證件到超商取貨付款。黑貓宅配：直接送到家，貨到付款。兩種都免運費，不用先匯款。</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="sec-head">
+<div class="kicker">購 買 說 明</div>
+<h2>先看清楚，再下單</h2>
+</div>
+<div class="info">
+<div class="row">
+<h3>付款與取貨</h3>
+<div>
+<p>兩種方式任選，<strong>都免運費</strong>，下單時不用先付錢：</p>
+<p>・<strong>超商取貨付款</strong>（7-ELEVEN／全家）：商品送達指定門市後會發簡訊通知，請在期限內到店取貨付款。</p>
+<p>・<strong>黑貓宅配到府</strong>：直接送到你填的地址，貨到付款，適合不方便去超商的人。</p>
+</div>
+</div>
+<div class="row">
+<h3>工藝與保養</h3>
+<div>
+<p>採<strong>真空電鍍 PVD 高品質工藝</strong>上色：真空環境讓鍍層更牢固均勻、不易氧化，呈現溫潤的 <strong>18K金色光澤</strong>；<strong>18K金色鍍層厚度穩固，鍍色持久、保色持久，正常佩戴不需要擔心褪色問題</strong>。</p>
+<p>小提醒：「18K金色光澤」指的是顏色與光澤，本品不是真金，下單前請先確認。</p>
+<p>保養小提醒：洗手日常碰水不用摘；洗澡、泡溫泉、噴香水、去海邊時先取下，避開香水與海水；配戴後用乾布擦拭，收進禮盒保存，顏色能維持得更久。</p>
+</div>
+</div>
+<div class="row">
+<h3>出貨時間</h3>
+<div>
+<p>私訊確認訂單後安排出貨，實際送達時間會在私訊裡跟你確認；超商取貨到店後另有簡訊通知，不用擔心錯過。</p>
+</div>
+</div>
+<div class="row">
+<h3>退換說明</h3>
+<div>
+<p>收到商品請先檢查，如有瑕疵或款式寄錯，請拍照私訊我們，我們會協助處理退換。</p>
+<p>配戴過、有使用痕跡的商品恕無法退換，下單前請先確認款號與顏色。</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="big">戴上它，手腕立刻有氣質</div>
+<div>原創獨家選款・小眾獨特品味・不撞款<br>18K金色鍍層・保色持久・NT$1,980・超商取貨／黑貓宅配都免運費・貨到付款・禮盒包裝</div>
+</footer>
+
+<div class="sticky">
+<div class="p">
+<div class="amt" id="stickyAmt">NT$1,980</div>
+<div class="note" id="stickyNote">2件85折・3件8折・免運費</div>
+</div>
+<button class="btn btn-gold" type="button" id="stickyBtn">
+<svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
+<span id="stickyBtnText">私訊訂購</span>
+<span class="count" id="stickyCount" hidden>0</span>
+</button>
+</div>
+
+<button class="bag-fab" type="button" id="bagFab" aria-label="查看購物袋">
+<svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
+<span>購物袋</span>
+<span class="count" id="fabCount" hidden>0</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+<div class="msg" id="toastMsg">已加入購物袋，可以繼續往下看。</div>
+<button type="button" id="toastView">查看購物袋</button>
+</div>
+
+<div class="sheet-back" id="bagBack" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+<div class="sheet bag-sheet">
+<h3 id="bagTitle">你的購物袋</h3>
+<p id="bagHint">確認款式和數量，填好收貨資訊，複製訂購訊息貼到 Messenger 私訊我們就可以。</p>
+<div class="bag-items" id="bagItems"></div>
+<div id="bagFoot">
+<div class="bag-breakdown" id="bagBreakdown"></div>
+<div class="bag-total">
+<div class="label"><span id="bagTotalLabel">合計</span><span class="note" id="bagTotalNote">免運費，取貨／到貨時再付</span></div>
+<div class="amt" id="bagTotal">NT$0</div>
+</div>
+<div class="order-form" id="bagForm">
+<div class="form-t">收貨資訊</div>
+<div class="form-s">填好會一起放進訂購訊息，我們收到就能直接安排出貨。</div>
+<div class="ship-choice" role="group" aria-label="選擇取貨方式">
+<button type="button" class="active" data-ship-btn="bag" data-ship="store" aria-pressed="true"><span class="big">超商取貨付款</span><span class="small">7-ELEVEN／全家・免運費</span></button>
+<button type="button" data-ship-btn="bag" data-ship="home" aria-pressed="false"><span class="big">黑貓宅配到府</span><span class="small">送到家・貨到付款・免運費</span></button>
+</div>
+<div class="field">
+<label for="bagName">姓名 <span class="req">必填</span></label>
+<input id="bagName" type="text" autocomplete="name" placeholder="例：王小美" />
+</div>
+<div class="field">
+<label for="bagPhone">手機號碼 <span class="req">必填</span></label>
+<input id="bagPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：0912-345-678" />
+</div>
+<div class="field" id="bagStoreField">
+<label>取貨門市 <span class="req">必填</span></label>
+<div class="brand-choice" role="group" aria-label="選擇超商">
+<button type="button" class="active" data-brand-btn="bag" data-brand="7-ELEVEN" aria-pressed="true">7-ELEVEN</button>
+<button type="button" data-brand-btn="bag" data-brand="全家便利商店" aria-pressed="false">全家便利商店</button>
+</div>
+<input id="bagStore" type="text" placeholder="門市名稱或店號，例：信義門市" aria-label="門市名稱或店號" />
+</div>
+<div class="field" id="bagAddressField" hidden>
+<label for="bagAddress">收件地址 <span class="req">必填</span></label>
+<input id="bagAddress" type="text" autocomplete="street-address" placeholder="例：台北市信義區松仁路100號5樓" />
+</div>
+<div class="form-error" id="bagError" aria-live="polite"></div>
+</div>
+<textarea class="bag-text" id="bagText" readonly aria-label="訂購訊息預覽"></textarea>
+</div>
+<div class="row">
+<button class="btn btn-line" type="button" id="bagClose">繼續看款式</button>
+<button class="btn btn-gold" type="button" id="bagCopy">複製訂購訊息</button>
+</div>
+<div class="copied" id="bagCopied" aria-live="polite"></div>
+</div>
+</div>
+
+<div class="sheet-back" id="sheetBack" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="sheet order-sheet">
+<h3 id="sheetTitle">把這段傳給我們</h3>
+<p id="sheetHint">填好收貨資訊，複製下面的訊息，貼到 Messenger 私訊傳出就可以。</p>
+<div class="order-form" id="directForm">
+<div class="form-t">收貨資訊</div>
+<div class="form-s">填好會一起放進訂購訊息，我們收到就能直接安排出貨。</div>
+<div class="ship-choice" role="group" aria-label="選擇取貨方式">
+<button type="button" class="active" data-ship-btn="direct" data-ship="store" aria-pressed="true"><span class="big">超商取貨付款</span><span class="small">7-ELEVEN／全家・免運費</span></button>
+<button type="button" data-ship-btn="direct" data-ship="home" aria-pressed="false"><span class="big">黑貓宅配到府</span><span class="small">送到家・貨到付款・免運費</span></button>
+</div>
+<div class="field">
+<label for="directName">姓名 <span class="req">必填</span></label>
+<input id="directName" type="text" autocomplete="name" placeholder="例：王小美" />
+</div>
+<div class="field">
+<label for="directPhone">手機號碼 <span class="req">必填</span></label>
+<input id="directPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：0912-345-678" />
+</div>
+<div class="field" id="directStoreField">
+<label>取貨門市 <span class="req">必填</span></label>
+<div class="brand-choice" role="group" aria-label="選擇超商">
+<button type="button" class="active" data-brand-btn="direct" data-brand="7-ELEVEN" aria-pressed="true">7-ELEVEN</button>
+<button type="button" data-brand-btn="direct" data-brand="全家便利商店" aria-pressed="false">全家便利商店</button>
+</div>
+<input id="directStore" type="text" placeholder="門市名稱或店號，例：信義門市" aria-label="門市名稱或店號" />
+</div>
+<div class="field" id="directAddressField" hidden>
+<label for="directAddress">收件地址 <span class="req">必填</span></label>
+<input id="directAddress" type="text" autocomplete="street-address" placeholder="例：台北市信義區松仁路100號5樓" />
+</div>
+<div class="form-error" id="directError" aria-live="polite"></div>
+</div>
+<textarea id="orderText" readonly aria-label="訂購訊息預覽"></textarea>
+<div class="row">
+<button class="btn btn-line" type="button" id="sheetClose">先不要</button>
+<button class="btn btn-gold" type="button" id="sheetCopy">複製訂購訊息</button>
+</div>
+<div class="copied" id="copiedMsg" aria-live="polite"></div>
+</div>
+</div>
+
+<script>
+(function(){
+var back = document.getElementById('sheetBack');
+var text = document.getElementById('orderText');
+var copied = document.getElementById('copiedMsg');
+var sheetHint = document.getElementById('sheetHint');
+var directForm = document.getElementById('directForm');
+var directBase = '';
+var directNeedInfo = false;
+
+/* ---------- 收貨資訊（姓名/電話/門市或地址） ---------- */
+var shipState = {
+bag:{ship:'store', brand:'7-ELEVEN'},
+direct:{ship:'store', brand:'7-ELEVEN'}
+};
+function el(id){ return document.getElementById(id); }
+function infoLines(pfx){
+var st = shipState[pfx];
+var name = el(pfx + 'Name').value.trim() || '（請填寫）';
+var phone = el(pfx + 'Phone').value.trim() || '（請填寫）';
+var lines = [];
+if (st.ship === 'store'){
+lines.push('取貨方式：超商取貨付款（' + st.brand + '・免運費）');
+lines.push('姓名：' + name);
+lines.push('電話：' + phone);
+lines.push('取貨門市：' + (el(pfx + 'Store').value.trim() || '（請填寫門市名稱或店號）'));
+} else {
+lines.push('取貨方式：黑貓宅配到府（貨到付款・免運費）');
+lines.push('姓名：' + name);
+lines.push('電話：' + phone);
+lines.push('收件地址：' + (el(pfx + 'Address').value.trim() || '（請填寫）'));
+}
+return lines;
+}
+function validateInfo(pfx){
+var st = shipState[pfx];
+var err = el(pfx + 'Error');
+var checks = [
+[el(pfx + 'Name'), el(pfx + 'Name').value.trim().length > 0, '請填寫姓名，我們才知道包裹要寫誰的名字。'],
+[el(pfx + 'Phone'), /^09\d{8}$/.test(el(pfx + 'Phone').value.replace(/[\s-]/g, '')), '手機號碼請填 09 開頭、共 10 碼，例：0912-345-678。']
+];
+if (st.ship === 'store'){
+checks.push([el(pfx + 'Store'), el(pfx + 'Store').value.trim().length > 0, '請填寫取貨門市的名稱或店號，例：信義門市。']);
+} else {
+checks.push([el(pfx + 'Address'), el(pfx + 'Address').value.trim().length > 0, '請填寫收件地址，黑貓才送得到家。']);
+}
+for (var i = 0; i < checks.length; i++){
+checks[i][0].classList.toggle('invalid', !checks[i][1]);
+}
+for (var j = 0; j < checks.length; j++){
+if (!checks[j][1]){
+err.textContent = checks[j][2];
+checks[j][0].focus();
+checks[j][0].scrollIntoView({block:'center', behavior:'smooth'});
+return false;
+}
+}
+err.textContent = '';
+return true;
+}
+function bindForm(pfx, onChange){
+var shipBtns = document.querySelectorAll('[data-ship-btn="' + pfx + '"]');
+for (var i = 0; i < shipBtns.length; i++){
+shipBtns[i].addEventListener('click', function(){
+shipState[pfx].ship = this.getAttribute('data-ship');
+for (var k = 0; k < shipBtns.length; k++){
+var on = shipBtns[k] === this;
+shipBtns[k].classList.toggle('active', on);
+shipBtns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+el(pfx + 'StoreField').hidden = shipState[pfx].ship !== 'store';
+el(pfx + 'AddressField').hidden = shipState[pfx].ship !== 'home';
+el(pfx + 'Error').textContent = '';
+onChange();
+});
+}
+var brandBtns = document.querySelectorAll('[data-brand-btn="' + pfx + '"]');
+for (var b = 0; b < brandBtns.length; b++){
+brandBtns[b].addEventListener('click', function(){
+shipState[pfx].brand = this.getAttribute('data-brand');
+for (var k = 0; k < brandBtns.length; k++){
+var on = brandBtns[k] === this;
+brandBtns[k].classList.toggle('active', on);
+brandBtns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+onChange();
+});
+}
+var fields = ['Name', 'Phone', 'Store', 'Address'];
+for (var f = 0; f < fields.length; f++){
+el(pfx + fields[f]).addEventListener('input', function(){
+this.classList.remove('invalid');
+el(pfx + 'Error').textContent = '';
+onChange();
+});
+}
+}
+
+function refreshDirect(){
+text.value = directNeedInfo
+? directBase + '\n' + infoLines('direct').join('\n') + '\n請幫我確認，謝謝。'
+: directBase;
+}
+function openSheet(msg, needInfo){
+directBase = msg;
+directNeedInfo = !!needInfo;
+directForm.hidden = !directNeedInfo;
+sheetHint.textContent = directNeedInfo
+? '填好收貨資訊，複製下面的訊息，貼到 Messenger 私訊傳出就可以。'
+: '複製下面的訊息，貼到 Messenger 私訊傳出就可以。';
+refreshDirect();
+copied.textContent = '';
+back.classList.add('open');
+}
+bindForm('direct', refreshDirect);
+function closeSheet(){ back.classList.remove('open');}
+
+var btns = document.querySelectorAll('[data-order]');
+for (var i = 0; i < btns.length; i++){
+btns[i].addEventListener('click', function(){
+openSheet(this.getAttribute('data-order'), this.hasAttribute('data-order-info'));
+});
+}
+document.getElementById('sheetClose').addEventListener('click', closeSheet);
+back.addEventListener('click', function(e){ if (e.target === back) closeSheet();});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet();});
+
+/* 每款小圖預覽：點小圖切換該款大圖 */
+var cardList = document.querySelectorAll('.card');
+for (var c = 0; c < cardList.length; c++){
+(function(card){
+var main = card.querySelector('.card-main');
+var thumbs = card.querySelectorAll('.thumbs button');
+var timer = null;
+if (!main || !thumbs.length) return;
+for (var t = 0; t < thumbs.length; t++){
+(function(btn){
+var preload = new Image();
+preload.src = btn.getAttribute('data-src');
+btn.addEventListener('click', function(){
+if (btn.classList.contains('active')) return;
+for (var k = 0; k < thumbs.length; k++){
+thumbs[k].classList.remove('active');
+thumbs[k].setAttribute('aria-pressed', 'false');
+}
+btn.classList.add('active');
+btn.setAttribute('aria-pressed', 'true');
+main.classList.add('fading');
+clearTimeout(timer);
+timer = setTimeout(function(){
+main.src = btn.getAttribute('data-src');
+main.alt = btn.getAttribute('data-alt');
+main.classList.remove('fading');
+}, 180);
+});
+})(thumbs[t]);
+}
+})(cardList[c]);
+}
+
+document.getElementById('sheetCopy').addEventListener('click', function(){
+if (directNeedInfo && !validateInfo('direct')) return;
+text.focus();
+text.select();
+var done = function(){ copied.textContent = '已複製，貼到 Messenger 私訊傳出就可以。';};
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text.value).then(done, function(){
+document.execCommand('copy'); done();
+});
+} else {
+document.execCommand('copy'); done();
+}
+});
+
+/* ---------- 購物袋 ---------- */
+var PRODUCTS = {
+A01:{name:'錘紋寬版開口手鐲', price:1980, img:__IMGS[0], sub:'18K金色光澤／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+A02:{name:'蛇骨鏈多層手鐲', price:1980, img:__IMGS[5], sub:'18K金色光澤／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+A03:{name:'星月鋯石細手鐲', price:1980, img:__IMGS[10], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A04:{name:'簡約鑲鑽素圈手鐲', price:1980, img:__IMGS[15], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A05:{name:'花朵鋯石開口手鐲', price:1980, img:__IMGS[21], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A06:{name:'疊戴鑲鑽寬手鐲', price:1980, img:__IMGS[26], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式與搭配請幫我確認）'},
+A07:{name:'愛心鋯石細手鐲', price:1980, img:__IMGS[32], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A08:{name:'竹節圓珠開口手鐲', price:1980, img:__IMGS[37], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A09:{name:'橢圓鋯石素面手鐲', price:1980, img:__IMGS[42], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A10:{name:'圓珠琺瑯細手鐲', price:1980, img:__IMGS[47], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+A11:{name:'排鑽線條細手鐲', price:1980, img:__IMGS[52], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A12:{name:'編織紋理手鐲', price:1980, img:__IMGS[57], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A13:{name:'簡約素圈細手鐲', price:1980, img:__IMGS[62], sub:'金色／玫瑰金色／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+A14:{name:'星月愛心開口手鐲', price:1980, img:__IMGS[67], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A15:{name:'多圈疊戴素圈手鐲', price:1980, img:__IMGS[72], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A16:{name:'簡約光面素圈手鐲', price:1980, img:__IMGS[77], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A17:{name:'羅馬數字寬版手鐲', price:1980, img:__IMGS[82], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A18:{name:'交叉鑲鑽手鐲', price:1980, img:__IMGS[87], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A19:{name:'四葉草多款手鐲', price:1980, img:__IMGS[92], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A20:{name:'四葉草貝母手鐲', price:1980, img:__IMGS[97], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A21:{name:'簡約字母扣手鐲', price:1980, img:__IMGS[101], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A22:{name:'回紋鑲鑽寬手鐲', price:1980, img:__IMGS[105], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A23:{name:'三鑽光面手鐲', price:1980, img:__IMGS[109], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A24:{name:'疊戴鑲鑽寬手鐲', price:1980, img:__IMGS[112], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A25:{name:'鏈條雙圈手鐲', price:1980, img:__IMGS[117], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A26:{name:'愛心鑲鑽細手鐲', price:1980, img:__IMGS[121], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A27:{name:'簡約鏈節手鐲', price:1980, img:__IMGS[125], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A28:{name:'扭紋鑲鑽手鐲', price:1980, img:__IMGS[129], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+A29:{name:'彩色琺瑯素圈手鐲', price:1980, img:__IMGS[131], sub:'18K金色光澤・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+A30:{name:'回紋鑲鑽手鐲', price:1980, img:__IMGS[136], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B01:{name:'珍珠熔岩吊墜項鏈', price:1980, img:__IMGS[140], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B02:{name:'雙環扣吊墜項鏈', price:1980, img:__IMGS[145], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B03:{name:'橢圓寶石吊墜項鏈', price:1980, img:__IMGS[150], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B04:{name:'貓眼石吊墜項鏈', price:1980, img:__IMGS[155], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B05:{name:'彩珠多層項鏈', price:1980, img:__IMGS[160], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B06:{name:'單鑽吊墜項鏈', price:1980, img:__IMGS[165], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B07:{name:'方牌貝母項鏈', price:1980, img:__IMGS[169], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B08:{name:'雙層愛心項鏈', price:1980, img:__IMGS[174], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B09:{name:'方塊鋯石項鏈', price:1980, img:__IMGS[178], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B10:{name:'蜜蜂吊墜項鏈', price:1980, img:__IMGS[183], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B11:{name:'四葉草珍珠項鏈', price:1980, img:__IMGS[188], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B12:{name:'彩色花朵項鏈', price:1980, img:__IMGS[193], sub:'18K金色光澤／多色・保色持久，款式與顏色私訊確認', msgNote:'（款式與顏色請幫我確認）'},
+B13:{name:'彩色花朵手鐲項鏈組', price:1980, img:__IMGS[198], sub:'18K金色光澤／多色・保色持久，款式與顏色私訊確認', msgNote:'（款式與顏色請幫我確認）'},
+B14:{name:'方形寶石吊墜項鏈', price:1980, img:__IMGS[203], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B15:{name:'愛心貝母項鏈', price:1980, img:__IMGS[208], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B16:{name:'無限符號鑲鑽項鏈', price:1980, img:__IMGS[213], sub:'18K金色光澤／銀色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B17:{name:'星星多層項鏈', price:1980, img:__IMGS[217], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B18:{name:'方鑽細鏈項鏈', price:1980, img:__IMGS[222], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B19:{name:'水滴貓眼石項鏈', price:1980, img:__IMGS[225], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B20:{name:'豆豆吊墜項鏈', price:1980, img:__IMGS[230], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B21:{name:'愛心珍珠項鏈', price:1980, img:__IMGS[234], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B22:{name:'蝴蝶吊墜項鏈', price:1980, img:__IMGS[238], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B23:{name:'鑲鑽微笑項鏈', price:1980, img:__IMGS[243], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B24:{name:'珍珠吊墜項鏈', price:1980, img:__IMGS[246], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B25:{name:'四葉草鏤空項鏈', price:1980, img:__IMGS[251], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B26:{name:'彩珠細鏈項鏈', price:1980, img:__IMGS[256], sub:'18K金色光澤／多色・保色持久，顏色私訊確認', msgNote:'（顏色請幫我確認）'},
+B27:{name:'愛心多層項鏈', price:1980, img:__IMGS[260], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B28:{name:'雙層鎖骨項鏈', price:1980, img:__IMGS[264], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B29:{name:'花朵鋯石項鏈', price:1980, img:__IMGS[267], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'},
+B30:{name:'花朵流蘇項鏈', price:1980, img:__IMGS[272], sub:'18K金色光澤・保色持久，款式私訊確認', msgNote:'（款式請幫我確認）'}
+};
+var bag = {};       /* code -> 數量 */
+var bagOrder = [];  /* 加入順序 */
+
+var bagBack = document.getElementById('bagBack');
+var bagItems = document.getElementById('bagItems');
+var bagFoot = document.getElementById('bagFoot');
+var bagTotal = document.getElementById('bagTotal');
+var bagBreakdown = document.getElementById('bagBreakdown');
+var bagTotalLabel = document.getElementById('bagTotalLabel');
+var bagTotalNote = document.getElementById('bagTotalNote');
+var bagText = document.getElementById('bagText');
+var bagCopy = document.getElementById('bagCopy');
+var bagCopied = document.getElementById('bagCopied');
+var bagHint = document.getElementById('bagHint');
+var stickyAmt = document.getElementById('stickyAmt');
+var stickyNote = document.getElementById('stickyNote');
+var stickyBtn = document.getElementById('stickyBtn');
+var stickyBtnText = document.getElementById('stickyBtnText');
+var stickyCount = document.getElementById('stickyCount');
+var fabCount = document.getElementById('fabCount');
+var toast = document.getElementById('toast');
+var toastMsg = document.getElementById('toastMsg');
+var toastTimer = null;
+
+function money(n){ return 'NT$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function bagCount(){
+var n = 0;
+for (var i = 0; i < bagOrder.length; i++) n += bag[bagOrder[i]] || 0;
+return n;
+}
+function bagSum(){
+var s = 0;
+for (var i = 0; i < bagOrder.length; i++) s += PRODUCTS[bagOrder[i]].price * (bag[bagOrder[i]] || 0);
+return s;
+}
+/* 全場任選優惠：1件原價、2件85折、3件（含以上）8折 */
+function discountRate(n){ return n >= 3 ? 0.8 : (n === 2 ? 0.85 : 1); }
+function discountLabel(n){ return n > 3 ? '3件以上8折' : (n === 3 ? '3件8折' : (n === 2 ? '2件85折' : '未達折扣')); }
+function bagFinal(){ return Math.round(bagSum() * discountRate(bagCount())); }
+function buildMessage(){
+var lines = ['您好，我想訂購以下首飾：'];
+for (var i = 0; i < bagOrder.length; i++){
+var code = bagOrder[i], p = PRODUCTS[code], q = bag[code];
+lines.push((i + 1) + '. 款號 ' + code + ' ' + p.name + ' ×' + q + ' — ' + money(p.price * q) + p.msgNote);
+}
+var n = bagCount(), original = bagSum(), finalAmt = bagFinal(), discountAmt = original - finalAmt;
+lines.push('原價（共 ' + n + ' 件）：' + money(original));
+if (discountAmt > 0){
+lines.push('優惠：' + discountLabel(n) + '，折扣 −' + money(discountAmt));
+} else {
+lines.push('優惠：未達折扣（全場任選 2件85折・3件8折，私訊領優惠）');
+}
+lines.push('優惠後合計：' + money(finalAmt) + '（免運費）');
+lines = lines.concat(infoLines('bag'));
+lines.push('請幫我確認，謝謝。');
+return lines.join('\n');
+}
+
+function renderBag(){
+if (!bagOrder.length){
+bagItems.innerHTML =
+'<div class="bag-empty">' +
+'<svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>' +
+'<div class="t">購物袋還是空的</div>' +
+'<div>看到喜歡的款，點「加入購物袋」先放著，<br>可以繼續往下看，挑完再一起訂購。</div>' +
+'</div>';
+bagFoot.style.display = 'none';
+bagCopy.style.display = 'none';
+bagHint.textContent = '';
+return;
+}
+bagFoot.style.display = '';
+bagCopy.style.display = '';
+bagHint.textContent = '確認款式和數量（全場任選 2件85折・3件8折，合計已自動計算），填好收貨資訊，複製訂購訊息貼到 Messenger 私訊我們就可以。';
+var html = '';
+for (var i = 0; i < bagOrder.length; i++){
+var code = bagOrder[i], p = PRODUCTS[code], q = bag[code];
+html +=
+'<div class="bag-item">' +
+'<img src="' + p.img + '" alt="款號 ' + code + ' ' + p.name + '" />' +
+'<div>' +
+'<div class="name">款號 ' + code + ' ' + p.name + '</div>' +
+'<div class="sub">' + p.sub + '・' + money(p.price) + '／件</div>' +
+'<div class="line2">' +
+'<span class="qty">' +
+'<button type="button" data-act="minus" data-code="' + code + '" aria-label="減少款號 ' + code + ' 數量">−</button>' +
+'<span class="n" aria-label="數量">' + q + '</span>' +
+'<button type="button" data-act="plus" data-code="' + code + '" aria-label="增加款號 ' + code + ' 數量">＋</button>' +
+'</span>' +
+'<button type="button" class="remove" data-act="remove" data-code="' + code + '">移除</button>' +
+'<span class="amt">' + money(p.price * q) + '</span>' +
+'</div>' +
+'</div>' +
+'</div>';
+}
+bagItems.innerHTML = html;
+var n = bagCount(), original = bagSum(), finalAmt = bagFinal(), discountAmt = original - finalAmt;
+var rows = '<div class="row-b"><span>原價（共 ' + n + ' 件）</span><span>' + money(original) + '</span></div>';
+if (discountAmt > 0){
+rows += '<div class="row-b discount"><span>優惠折扣（' + discountLabel(n) + '）</span><span>−' + money(discountAmt) + '</span></div>';
+}
+if (n === 1) rows += '<div class="promo-hint">再加 1 件享 85 折，2 件合計 NT$3,366；3 件享 8 折，合計 NT$4,752。</div>';
+else if (n === 2) rows += '<div class="promo-hint">再加 1 件享 8 折，3 件合計 NT$4,752。</div>';
+bagBreakdown.innerHTML = rows;
+bagTotalLabel.textContent = discountAmt > 0 ? '優惠後合計' : '合計';
+bagTotalNote.textContent = discountAmt > 0 ? discountLabel(n) + '・免運費，取貨／到貨時再付' : '免運費，取貨／到貨時再付';
+bagTotal.textContent = money(finalAmt);
+bagText.value = buildMessage();
+}
+
+function syncUI(bump){
+var n = bagCount();
+if (n > 0){
+stickyAmt.textContent = money(bagFinal());
+stickyNote.textContent = n === 1 ? '購物袋 1 件・再加1件85折' : '購物袋 ' + n + ' 件・' + discountLabel(n) + '優惠後';
+stickyBtnText.textContent = '查看購物袋';
+stickyCount.textContent = n;
+stickyCount.hidden = false;
+fabCount.textContent = n;
+fabCount.hidden = false;
+} else {
+stickyAmt.textContent = 'NT$1,980';
+stickyNote.textContent = '2件85折・3件8折・免運費';
+stickyBtnText.textContent = '私訊訂購';
+stickyCount.hidden = true;
+fabCount.hidden = true;
+}
+if (bump){
+var counts = [stickyCount, fabCount];
+for (var i = 0; i < counts.length; i++){
+counts[i].classList.remove('bump');
+void counts[i].offsetWidth;
+counts[i].classList.add('bump');
+}
+}
+var addBtns = document.querySelectorAll('[data-add]');
+for (var j = 0; j < addBtns.length; j++){
+var code = addBtns[j].getAttribute('data-add');
+var label = addBtns[j].querySelector('span');
+if (bag[code]){
+addBtns[j].classList.add('in-bag');
+label.textContent = '已加入購物袋（×' + bag[code] + '）・查看';
+} else {
+addBtns[j].classList.remove('in-bag');
+label.textContent = '加入購物袋';
+}
+}
+renderBag();
+}
+
+function showToast(msg){
+toastMsg.textContent = msg;
+toast.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+}
+function openBag(){
+bagCopied.textContent = '';
+renderBag();
+bagBack.classList.add('open');
+}
+function closeBag(){ bagBack.classList.remove('open'); }
+
+var addBtnsAll = document.querySelectorAll('[data-add]');
+for (var a = 0; a < addBtnsAll.length; a++){
+addBtnsAll[a].addEventListener('click', function(){
+var code = this.getAttribute('data-add');
+if (bag[code]){ openBag(); return; }
+bag[code] = 1;
+bagOrder.push(code);
+syncUI(true);
+var cnt = bagCount();
+var hint = cnt === 1 ? '再加 1 件享 85 折。' : (cnt === 2 ? '已享 85 折，再加 1 件享 8 折。' : '已享 8 折優惠。');
+showToast('已加入「款號 ' + code + ' ' + PRODUCTS[code].name + '」，可以繼續往下看。' + hint);
+});
+}
+
+bagItems.addEventListener('click', function(e){
+var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+if (!btn) return;
+var code = btn.getAttribute('data-code');
+var act = btn.getAttribute('data-act');
+if (!bag[code]) return;
+if (act === 'plus') bag[code]++;
+if (act === 'minus') bag[code]--;
+if (act === 'remove' || bag[code] <= 0){
+delete bag[code];
+bagOrder = bagOrder.filter(function(c){ return c !== code; });
+}
+bagCopied.textContent = '';
+syncUI(false);
+});
+
+stickyBtn.addEventListener('click', function(){
+if (bagCount() > 0) openBag();
+else openSheet('我想訂購首飾 NT$1,980，請傳手鐲、項鍊款式給我挑選（全場任選：2件85折・3件8折，私訊領優惠）。');
+});
+document.getElementById('bagFab').addEventListener('click', openBag);
+document.getElementById('toastView').addEventListener('click', function(){
+toast.classList.remove('show');
+openBag();
+});
+document.getElementById('bagClose').addEventListener('click', closeBag);
+bagBack.addEventListener('click', function(e){ if (e.target === bagBack) closeBag(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeBag(); });
+
+bagCopy.addEventListener('click', function(){
+if (!validateInfo('bag')) return;
+bagText.focus();
+bagText.select();
+var done = function(){ bagCopied.textContent = '已複製，貼到 Messenger 私訊傳出就可以。'; };
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(bagText.value).then(done, function(){
+document.execCommand('copy'); done();
+});
+} else {
+document.execCommand('copy'); done();
+}
+});
+
+bindForm('bag', function(){ if (bagOrder.length) bagText.value = buildMessage(); });
+syncUI(false);
+})();
+</script>
+<script>
+var __io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.src=__IMGS[+e.target.getAttribute('data-img')];__io.unobserve(e.target);}});},{rootMargin:'800px'}):null;
+document.querySelectorAll('[data-img]').forEach(function(el){if(__io&&el.loading==='lazy'){__io.observe(el);}else{el.src=__IMGS[+el.getAttribute('data-img')];}});
+document.querySelectorAll('[data-img-src]').forEach(function(el){el.setAttribute('data-src',__IMGS[+el.getAttribute('data-img-src')]);});
+</script></body>
+</html>
